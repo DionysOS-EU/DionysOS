@@ -1,0 +1,58 @@
+{
+ "1e722b29": {
+  "gemini-4-hydrogen-xhigh": {
+   "cached": 95111,
+   "input": 32665,
+   "output": 5657
+  }
+ },
+ "49b7a229": {
+  "gemini-4-hydrogen-xhigh": {
+   "cached": 0,
+   "input": 17024,
+   "output": 749
+  }
+ },
+ "58388b81": {
+  "gemini-4-neon-xhigh": {
+   "cached": 16485,
+   "input": 25400,
+   "output": 14958
+  }
+ },
+ "93124f68": {
+  "gemini-4-neon-xhigh": {
+   "cached": 2541936,
+   "input": 351467,
+   "output": 80850
+  }
+ },
+ "c7bcb6c7": {
+  "claude-haiku-5-5": {
+   "cached": 125354,
+   "input": 165766,
+   "output": 28281,
+   "surcharge": 41433.0
+  },
+  "claude-opus-5-6": {
+   "cached": 281318195,
+   "input": 7952701,
+   "output": 2219418,
+   "surcharge": 7793182.75
+  },
+  "claude-sonnet-5-6": {
+   "cached": 7198749,
+   "input": 674539,
+   "output": 91002,
+   "surcharge": 168570.25
+  }
+ },
+ "f2c77346": {
+  "claude-opus-5-6": {
+   "cached": 3833571,
+   "input": 211741,
+   "output": 57406,
+   "surcharge": 211673.0
+  }
+ }
+}

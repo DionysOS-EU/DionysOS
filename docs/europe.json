@@ -1,0 +1,33 @@
+{
+  "rule": "Who maintains the part or runs the service. In doubt, it counts as not European. A worldwide community counts as not European.",
+  "Apps in the Start menu": [
+    ["Files, Photos, Videos, Text editor, PDF reader, Calculator, Screenshots, Archives, Emojis, System monitor, Terminal, Settings, Store", "KDE e.V., Berlin", "de", 13],
+    ["Security (Athena), Repair (Ariadne), Assistant (Pythia), Appearance, Welcome", "DionysOS", "fr", 5],
+    ["Firefox", "Mozilla, San Francisco", "us", 1]
+  ],
+  "Services contacted by default": [
+    ["Web search: Qwant", "Qwant, Paris", "fr", 1],
+    ["Names of websites, when the network gives none: Quad9", "Quad9 Foundation, Zürich", "ch", 1],
+    ["Time: pool.ntp.org", "Worldwide community", null, 1],
+    ["Apps: Flathub", "GNOME Foundation", "us", 1],
+    ["Firefox add-on uBlock Origin", "Mozilla", "us", 1],
+    ["Firmware of the PC: LVFS", "Linux Foundation", "us", 1],
+    ["Dangerous websites: Safe Browsing in Firefox", "Google", "us", 1]
+  ],
+  "Foundations": [
+    ["Plasma and KDE Frameworks", "KDE e.V., Berlin", "de", 1],
+    ["Qt", "Qt Group, Espoo", "fi", 1],
+    ["GnuPG", "g10 Code, Germany", "de", 1],
+    ["Construction, installer, and repair", "DionysOS", "fr", 1],
+    ["Linux", "Worldwide community", null, 1],
+    ["Debian", "Worldwide community", null, 1],
+    ["systemd", "Worldwide community", null, 1],
+    ["Mesa", "Worldwide community", null, 1],
+    ["PipeWire", "Worldwide community", null, 1],
+    ["NetworkManager", "Worldwide community", null, 1],
+    ["Flatpak", "Worldwide community", null, 1],
+    ["AppArmor", "Canonical and community", null, 1],
+    ["glibc", "Worldwide community", null, 1],
+    ["CUPS", "Worldwide community", null, 1]
+  ]
+}
