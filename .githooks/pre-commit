@@ -1,0 +1,12 @@
+#!/bin/sh
+# Token logging must never block a commit.
+files="README.md docs/AI_LOG.md"
+if ! git diff --quiet -- $files docs/ai-usage.json; then
+    echo "AI usage not updated: $files or docs/ai-usage.json has unstaged changes" >&2
+    exit 0
+fi
+if python3 tools/ai_usage.py; then
+    git add $files docs/ai-usage.json
+else
+    echo "AI usage not updated: see the error above" >&2
+fi

@@ -1,0 +1,49 @@
+# Private local drafts and ideas (never pushed to GitHub)
+notes-local/
+
+# Image build artifacts (never commit heavy binaries)
+*.iso
+*.iso.sha256
+*.raw
+*.qcow2
+*.img
+*.vdi
+*.vmdk
+*.tar.xz
+*.tar.zst
+build/
+out/
+dist/
+
+# Rust build artifacts (keep Cargo.lock for binaries; ignore build output)
+target/
+**/*.rs.bk
+
+# AI model weights and local caches
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+
+# Secrets, keys, and local environment files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.crt
+
+# Python / Node temporary artifacts
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
