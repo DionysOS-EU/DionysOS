@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Id": "org.dionysos.desktop",
+        "License": "EUPL-1.2",
+        "Name": "DionysOS"
+    },
+    "X-Plasma-APIVersion": "2"
+}

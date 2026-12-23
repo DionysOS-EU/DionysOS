@@ -1,0 +1,4 @@
+# The apps first, as on Windows. The overview shows the versions of KDE and an empty disk.
+[General]
+hiddenPages=overview.page
+startPage=applications.page

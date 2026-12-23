@@ -1,0 +1,4 @@
+#!/bin/sh
+# Style, colors, and picture of the desktop.
+export QML_XHR_ALLOW_FILE_READ=1
+exec qml6 /usr/share/dionysos/appearance/Main.qml

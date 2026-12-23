@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Category": "Application Launchers",
+        "Icon": "dionysos",
+        "Id": "org.dionysos.start",
+        "License": "EUPL-1.2",
+        "Name": "Start",
+        "Name[fr]": "Démarrer"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

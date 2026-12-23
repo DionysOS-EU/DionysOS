@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Link
+Name=Trash
+Name[de]=Papierkorb
+Name[es]=Papelera
+Name[fr]=Corbeille
+Name[it]=Cestino
+URL=trash:/
+Icon=dionysos-trash-full
+EmptyIcon=dionysos-trash

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows rise like the sun and sink like it",
+        "EnabledByDefault": true,
+        "Id": "dionysos-rise",
+        "License": "GPL-2.0-or-later",
+        "Name": "Rise"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

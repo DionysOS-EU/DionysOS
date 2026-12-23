@@ -1,0 +1,6 @@
+# Search by file name: light, and nothing leaves the PC.
+[Basic Settings]
+Indexing-Enabled=true
+
+[General]
+only basic indexing=true

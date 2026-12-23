@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Link
+Name=This PC
+Name[de]=Dieser PC
+Name[es]=Este equipo
+Name[fr]=Ce PC
+Name[it]=Questo PC
+URL[$e]=file://$HOME/.local/share/dionysos/this-pc
+Icon=computer

@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Category": "System Information",
+        "Icon": "configure",
+        "Id": "org.dionysos.quick",
+        "License": "EUPL-1.2",
+        "Name": "Quick settings",
+        "Name[fr]": "Réglages rapides"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

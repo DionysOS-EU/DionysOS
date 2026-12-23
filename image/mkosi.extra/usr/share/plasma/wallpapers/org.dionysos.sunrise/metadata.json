@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "org.dionysos.sunrise",
+        "License": "GPL-2.0-or-later",
+        "Name": "Sunrise",
+        "Name[fr]": "Lever de soleil"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}

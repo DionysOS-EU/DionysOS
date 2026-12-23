@@ -1,0 +1,10 @@
+[General]
+RememberOpenedTabs=false
+ShowFullPath=false
+DoubleClickViewAction=none
+HomeUrl[$e]=$HOME/.local/share/dionysos/this-pc
+ShowStatusBar=FullWidth
+ShowSpaceInfo=true
+ShowZoomSlider=true
+# Each folder keeps its own view, as on Windows.
+GlobalViewProps=false

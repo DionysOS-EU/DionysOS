@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Description": "Title bar of DionysOS windows",
+        "Id": "org.dionysos.window",
+        "License": "EUPL-1.2",
+        "Name": "DionysOS"
+    }
+}

@@ -1,0 +1,16 @@
+[Desktops]
+Number=1
+Rows=1
+
+[Plugins]
+dionysos-riseEnabled=true
+loginEnabled=false
+scaleEnabled=false
+squashEnabled=false
+magiclampEnabled=true
+
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=org.dionysos.window
+ButtonsOnLeft=M
+ButtonsOnRight=IAX

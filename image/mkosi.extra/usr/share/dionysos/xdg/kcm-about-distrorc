@@ -1,0 +1,5 @@
+[General]
+LogoPath=/usr/share/dionysos/logo/dionysos.png
+Name=DionysOS
+Variant=Based on Debian
+Website=https://github.com/DionysOS-EU/DionysOS

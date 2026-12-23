@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Id": "dionysos",
+        "License": "EUPL-1.2",
+        "Name": "DionysOS"
+    },
+    "X-Plasma-API": "5.0"
+}

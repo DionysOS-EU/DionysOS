@@ -1,0 +1,9 @@
+# The taskbar and the menus let the picture through, blurred. Without a graphics card they stay opaque.
+[ContrastEffect]
+enabled=false
+
+[BlurBehindEffect]
+enabled=true
+
+[AdaptiveTransparency]
+enabled=false

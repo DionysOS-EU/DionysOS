@@ -1,0 +1,20 @@
+module DionysOS
+singleton Theme 1.0 Theme.qml
+Apps 1.0 Apps.qml
+Button 1.0 Button.qml
+Catalog 1.0 catalog.js
+CheckBox 1.0 CheckBox.qml
+Clock 1.0 Clock.qml
+ComboBox 1.0 ComboBox.qml
+Dab 1.0 Dab.qml
+Dawn 1.0 Dawn.qml
+Looks 1.0 Looks.qml
+Mark 1.0 Mark.qml
+Paint 1.0 Paint.qml
+Quiet 1.0 Quiet.qml
+RadioButton 1.0 RadioButton.qml
+Reveal 1.0 Reveal.qml
+SignIn 1.0 SignIn.qml
+Steps 1.0 Steps.qml
+Symbol 1.0 Symbol.qml
+TextField 1.0 TextField.qml

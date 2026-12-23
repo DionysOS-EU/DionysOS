@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "DionysOS maintainers" }],
+        "Description": "Default DionysOS desktop",
+        "Description[fr]": "Bureau DionysOS par défaut",
+        "Id": "org.dionysos.desktop",
+        "License": "EUPL-1.2",
+        "Name": "DionysOS",
+        "Website": "https://github.com/DionysOS-EU/DionysOS"
+    },
+    "X-Plasma-APIVersion": "2"
+}

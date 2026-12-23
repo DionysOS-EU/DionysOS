@@ -1,0 +1,87 @@
+#!/usr/bin/python3
+"""Change the look of the desktop. What is not given stays as it is.
+
+dionysos-theme [--mode dark|light] [--accent picture|#RRGGBB] [--picture ID|FILE] [--menu center|left] [--paint on|off] [--size 1.25]
+"""
+import argparse
+import configparser
+import getpass
+import json
+import os
+import subprocess
+from pathlib import Path
+
+SHARE = Path("/usr/share/dionysos")
+# For the login screen, always dark, which cannot read the settings of an account.
+PUBLIC = Path("/var/lib/dionysos/look")
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "dionysosrc"
+# Accent color that our color schemes already have. Plasma softens the others.
+OWN_ACCENTS = {"dark": "#EA7F57", "light": "#B94423"}
+DEFAULTS = {"menu": "center", "paint": "on", "mode": "light", "accent": "picture", "id": "dawn"}
+
+
+def run(*command):
+    return subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def pictures():
+    return {entry["id"]: entry for entry in json.loads((SHARE / "pictures/pictures.json").read_text())}
+
+
+def resize(scale):
+    """The size of everything on the screens. Plasma remembers it."""
+    screens = json.loads(run("kscreen-doctor", "--json"))["outputs"]
+    run("kscreen-doctor", *(f"output.{screen['name']}.scale.{scale}" for screen in screens if screen["enabled"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mode", choices=("dark", "light"))
+    parser.add_argument("--accent")
+    parser.add_argument("--picture")
+    parser.add_argument("--menu", choices=("center", "left"))
+    parser.add_argument("--paint", choices=("on", "off"))
+    parser.add_argument("--size", type=float, choices=(1, 1.25, 1.5, 1.75, 2, 2.5, 3))
+    args = parser.parse_args()
+    if args.size:
+        resize(args.size)
+
+    config = configparser.ConfigParser(interpolation=None, strict=False)
+    config.optionxform = str
+    config.read(CONFIG)
+    before = {**DEFAULTS, **(config["Theme"] if "Theme" in config else {})}
+    if not any((args.mode, args.accent, args.picture, args.menu, args.paint)):
+        return
+    look = {**before, **{key: value for key, value in (("mode", args.mode), ("accent", args.accent), ("id", args.picture),
+                                                       ("menu", args.menu), ("paint", args.paint)) if value}}
+    known = pictures().get(look["id"], {"file": look["id"]})
+    picture, night = ("file://" + str(SHARE / "pictures" / name) if name else "" for name in
+                      (known.get("file"), known.get("dark")))
+    accent = look["accent"] if look["accent"] != "picture" else known.get(look["mode"] + "Accent", "")
+
+    look |= {"picture": picture, "pictureDark": night, "shownAccent": accent,
+             "nightAccent": known.get("darkAccent", "") if look["accent"] == "picture" else accent}
+    config["Theme"] = look
+    CONFIG.parent.mkdir(parents=True, exist_ok=True)
+    with CONFIG.open("w") as file:
+        config.write(file, space_around_delimiters=False)
+    if PUBLIC.is_dir():
+        ours = "file" not in known or known["file"] != look["id"]
+        shown = {"paint": look["paint"], "mode": look["mode"], "picture": picture if ours else "", "pictureDark": night,
+                 "nightAccent": look["nightAccent"]}
+        (PUBLIC / getpass.getuser()).write_text("[Theme]\n" + "".join(f"{key}={value}\n" for key, value in shown.items()))
+
+    if accent == OWN_ACCENTS[look["mode"]]:
+        accent = ""
+    run("kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", "AccentColor", *([accent] if accent else ["--delete"]))
+    # Plasma does nothing when the scheme keeps its name, even if the accent changed.
+    run("kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", "ColorScheme", "")
+    run("plasma-apply-colorscheme", "DionysOS" + look["mode"].title())
+    if accent:
+        run("plasma-apply-colorscheme", "--accent-color", accent)
+    script = (SHARE / "theme.js").read_text() + f"\napply({json.dumps({'left': look['menu'] == 'left', 'picture': picture, 'night': night})});"
+    run("busctl", "--user", "call", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "evaluateScript", "s", script)
+
+
+if __name__ == "__main__":
+    main()

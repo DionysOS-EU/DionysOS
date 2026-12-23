@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 64" width="420" height="64">
+  <!-- The taskbar: a straight edge. -->
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#E8ECEA}.ColorScheme-Background{color:#0F1519}.ColorScheme-Highlight{color:#EC6A45}</style>
+  <g id="top"><path class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M0 0h16v4h-16z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity=".14" d="M0 0h16v1h-16z"/></g>
+  <g id="topleft"><path class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M20 0h16v4h-16z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity=".14" d="M20 0h16v1h-16z"/></g>
+  <g id="topright"><path class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M40 0h16v4h-16z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity=".14" d="M40 0h16v1h-16z"/></g>
+  <path id="center" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M0 20h16v16h-16z"/>
+  <path id="left" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M20 20h1v16h-1z"/>
+  <path id="right" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M24 20h1v16h-1z"/>
+  <path id="bottom" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M0 40h16v1h-16z"/>
+  <path id="bottomleft" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M20 40h1v1h-1z"/>
+  <path id="bottomright" class="ColorScheme-Background" fill="currentColor" fill-opacity=".8" d="M24 40h1v1h-1z"/>
+  <path id="hint-top-margin" fill="none" d="M200 20h4v2h-4z"/>
+  <path id="hint-right-margin" fill="none" d="M220 20h8v4h-8z"/>
+  <path id="hint-bottom-margin" fill="none" d="M240 20h4v0h-4z"/>
+  <path id="hint-left-margin" fill="none" d="M260 20h8v4h-8z"/>
+  <path id="thick-hint-top-margin" fill="none" d="M300 20h4v2h-4z"/>
+  <path id="thick-hint-right-margin" fill="none" d="M320 20h8v4h-8z"/>
+  <path id="thick-hint-bottom-margin" fill="none" d="M340 20h4v0h-4z"/>
+  <path id="thick-hint-left-margin" fill="none" d="M360 20h8v4h-8z"/>
+  <path id="thick-center" fill="none" d="M400 20h4v4h-4z"/>
+</svg>

@@ -1,0 +1,8 @@
+# Typing on the empty desktop does nothing, as on Windows.
+[General]
+ActivateWhenTypingOnDesktop=false
+
+[Plugins]
+krunner_shellEnabled=false
+# It proposes the whole catalog of the store for any word.
+krunner_appstreamEnabled=false
