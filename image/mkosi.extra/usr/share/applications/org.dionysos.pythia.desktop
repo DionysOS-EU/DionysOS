@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Assistant
+Name[de]=Assistent
+Name[es]=Asistente
+Name[it]=Assistente
+GenericName=Pythia
+GenericName[fr]=Pythie
+GenericName[es]=Pitia
+GenericName[it]=Pizia
+Comment=Ask a question, on this PC or at Mistral
+Comment[de]=Eine Frage stellen, auf diesem PC oder bei Mistral
+Comment[es]=Hacer una pregunta, en este PC o a Mistral
+Comment[fr]=Poser une question, sur ce PC ou à Mistral
+Comment[it]=Fare una domanda, su questo PC o a Mistral
+Exec=dionysos-assistant
+Icon=dionysos-pythia
+Categories=System;
+Keywords=ai;ia;copilot;chatgpt;chat;question;

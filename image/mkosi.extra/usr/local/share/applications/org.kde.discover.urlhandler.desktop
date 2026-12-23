@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Name[fr]=Magasin
+Exec=dionysos-store %U
+Icon=plasmadiscover
+NoDisplay=true
+MimeType=x-scheme-handler/appstream;

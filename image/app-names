@@ -1,0 +1,14 @@
+# Names shown in the menu, in place of those of the KDE project: file, English, German, Spanish, French, Italian. Then the words of Windows to find it.
+org.kde.dolphin|Files|Dateien|Archivos|Fichiers|File
+systemsettings|Settings|Einstellungen|Ajustes|Paramètres|Impostazioni|control panel;Systemsteuerung;panel de control;panneau de configuration;pannello di controllo
+org.kde.gwenview|Photos|Fotos|Fotos|Photos|Foto
+org.kde.haruna|Videos|Videos|Vídeos|Vidéos|Video
+org.kde.kwrite|Text Editor|Texteditor|Editor de texto|Éditeur de texte|Editor di testo
+org.kde.okular|PDF Reader|PDF-Leser|Lector de PDF|Lecteur PDF|Lettore PDF
+org.kde.kcalc|Calculator|Rechner|Calculadora|Calculatrice|Calcolatrice
+org.kde.ark|Archives|Archive|Archivos comprimidos|Archives|Archivi
+org.kde.spectacle|Screenshot|Bildschirmfoto|Captura de pantalla|Capture d'écran|Schermata
+org.kde.konsole|Terminal|Terminal|Terminal|Terminal|Terminale|cmd;powershell;invite de commandes;Eingabeaufforderung;símbolo del sistema;prompt dei comandi
+org.kde.plasma-systemmonitor|Task Manager|Task-Manager|Administrador de tareas|Gestionnaire des tâches|Gestione attività
+org.kde.plasma.emojier|Emoji|Emoji|Emoji|Émojis|Emoji
+firefox-esr|Firefox|Firefox|Firefox|Firefox|Firefox

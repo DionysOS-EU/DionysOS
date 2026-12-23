@@ -1,0 +1,4 @@
+FROM docker.io/library/debian:13
+RUN apt-get -q update && apt-get -qy install --no-install-recommends \
+    apt binutils btrfs-progs ca-certificates cargo cpio debian-archive-keyring dosfstools e2fsprogs erofs-utils \
+    kmod mkosi mtools qemu-utils systemd-boot-efi systemd-container systemd-repart systemd-ukify zstd

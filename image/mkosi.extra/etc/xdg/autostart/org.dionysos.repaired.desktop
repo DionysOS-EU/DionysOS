@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=DionysOS repair message
+Exec=/usr/libexec/dionysos/notify repaired
+NoDisplay=true
+OnlyShowIn=KDE;

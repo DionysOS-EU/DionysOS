@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[fr]=Bienvenue
+Comment=Discover DionysOS and choose your apps
+Comment[fr]=Découvrir DionysOS et choisir ses applications
+Exec=dionysos-welcome
+Icon=dionysos
+Categories=System;

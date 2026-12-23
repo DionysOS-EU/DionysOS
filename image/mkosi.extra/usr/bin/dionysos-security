@@ -1,0 +1,2 @@
+#!/bin/sh
+exec qml6 /usr/share/dionysos/athena/Main.qml

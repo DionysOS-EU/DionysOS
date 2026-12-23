@@ -1,0 +1,6 @@
+[Daemon]
+Theme=dionysos
+ShowDelay=0
+DeviceTimeout=8
+# Without this, the logo doubles in size on a sharp screen when Plymouth replaces the first logo.
+DeviceScale=1

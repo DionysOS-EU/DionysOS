@@ -1,0 +1,10 @@
+[Unit]
+DefaultDependencies=no
+Requires=sysroot-var.mount
+After=sysroot-var.mount dionysos-live-state.service
+Before=initrd-fs.target
+
+[Mount]
+What=/sysroot/var/home
+Where=/sysroot/home
+Options=bind

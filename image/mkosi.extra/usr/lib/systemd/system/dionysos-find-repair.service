@@ -1,0 +1,10 @@
+[Unit]
+Description=Remember that a failed DionysOS version was replaced
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/dionysos/find-repair
+
+[Install]
+WantedBy=multi-user.target

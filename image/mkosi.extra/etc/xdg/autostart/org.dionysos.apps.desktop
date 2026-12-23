@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Apps chosen during the installation
+Exec=/usr/libexec/dionysos/install-apps --wanted
+NoDisplay=true
+OnlyShowIn=KDE;

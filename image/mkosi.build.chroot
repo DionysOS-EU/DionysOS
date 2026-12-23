@@ -1,0 +1,22 @@
+#!/bin/sh
+# Plasma compiles its interface at the first login of each account, and again after each update. Done here once,
+# it makes that login 2 s shorter. The style of the apps is compiled here too.
+set -eu
+compile() {
+    cd "$1"
+    find usr/lib/x86_64-linux-gnu/qt6/qml usr/share/kwin usr/share/plasma usr/share/sddm usr/share/dionysos \
+        \( -name '*.qml' -o -name '*.js' -o -name '*.mjs' \) -print0 2>/dev/null |
+        xargs -0 -P "$(nproc)" -n 1 sh -c 'mkdir -p "$DESTDIR/${1%/*}" && /usr/lib/qt6/libexec/qmlcachegen --only-bytecode -o "$DESTDIR/${1}c" "$1"' sh
+}
+export LC_ALL=C.UTF-8
+compile /
+compile "$SRCDIR/mkosi.extra"
+# Names on the desktop: dark on the pale sky of the default picture, white with a shadow on its hills and elsewhere.
+label=usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml
+sed 's/^import org.kde.plasma.plasmoid 2.0$/&\nimport DionysOS/
+     s/^    id: main$/&\n    readonly property bool pale: Theme.pale \&\& y + height < root.height * 0.42/
+     s/return "white";/return main.pale ? "#1F1B14" : "white";/
+     s/renderShadow: Plasmoid.isContainment \&\& !renaming/& \&\& !main.pale/' "/$label" > "$DESTDIR/$label"
+[ "$(grep -c 'main.pale\|Theme.pale\|^import DionysOS$' "$DESTDIR/$label")" = 4 ]
+/usr/lib/qt6/libexec/qmlcachegen --only-bytecode -o "$DESTDIR/${label}c" "$DESTDIR/$label"
+"$SRCDIR/style/build.sh" "$DESTDIR/usr/lib/x86_64-linux-gnu/qt6/plugins/styles"

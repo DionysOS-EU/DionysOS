@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="org.dionysos.restore">
+    <description>Go back to the previous version of the system</description>
+    <message>Going back to the previous version restarts the PC.</message>
+    <message xml:lang="fr">Revenir à la version précédente redémarre le PC.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/dionysos/previous-version</annotate>
+  </action>
+</policyconfig>

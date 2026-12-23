@@ -1,0 +1,74 @@
+#!/usr/bin/python3
+"""Prepare a new account: the icons of the desktop, the "This PC" page of the file manager, and its list of places."""
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+PC = DATA / "dionysos/this-pc"
+MODELS = Path("/usr/share/dionysos/desktop")
+NAMES = {"pc": {"": "This PC", "de": "Dieser PC", "es": "Este equipo", "fr": "Ce PC", "it": "Questo PC"},
+         "home": {"": "Home", "de": "Persönlicher Ordner", "es": "Carpeta personal", "fr": "Dossier personnel", "it": "Cartella personale"},
+         "disk": {"": "Local disk", "de": "Lokaler Datenträger", "es": "Disco local", "fr": "Disque local", "it": "Disco locale"},
+         "network": {"": "Network", "de": "Netzwerk", "es": "Red", "fr": "Réseau", "it": "Rete"},
+         "trash": {"": "Trash", "de": "Papierkorb", "es": "Papelera", "fr": "Corbeille", "it": "Cestino"}}
+FOLDERS = {"DOCUMENTS": "documents", "DOWNLOAD": "downloads", "PICTURES": "pictures", "MUSIC": "music", "VIDEOS": "videos"}
+
+
+def named(key):
+    language = (os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or "")[:2]
+    return NAMES[key].get(language, NAMES[key][""])
+
+
+def folder(name):
+    return Path(subprocess.run(["xdg-user-dir", name], check=True, capture_output=True, text=True).stdout.strip())
+
+
+def link(number, name, icon, url):
+    # Without an ending, which the file manager would show. The page is sorted by date.
+    path = PC / name
+    path.write_text(f"[Desktop Entry]\nType=Link\nName={name}\nIcon=dionysos-pc-{icon}\nURL={url}\n")
+    os.utime(path, (number * 60, number * 60))
+
+
+def place(title, icon, url):
+    return (f" <bookmark href={quoteattr(url)}>\n  <title>{escape(title)}</title>\n  <info>\n"
+            f"   <metadata owner=\"http://freedesktop.org\"><bookmark:icon name=\"dionysos-pc{icon}-symbolic\"/></metadata>\n"
+            "  </info>\n </bookmark>\n")
+
+
+def main():
+    # The folders of a new account may not exist yet.
+    subprocess.run(["xdg-user-dirs-update"], check=True)
+    desktop = folder("DESKTOP")
+    # A folder that the person removed falls back to the home folder: no entry for it.
+    folders = [(path.name, icon, path.as_uri()) for path, icon in ((folder(name), icon) for name, icon in FOLDERS.items())
+               if path != Path.home() and path.is_dir()]
+
+    if desktop.is_dir():
+        for model in MODELS.glob("*.desktop"):
+            shutil.copy(model, desktop)
+
+    places = DATA / "user-places.xbel"
+    DATA.mkdir(parents=True, exist_ok=True)
+    hidden = "".join(f"   <GroupState-{group}-IsHidden>true</GroupState-{group}-IsHidden>\n" for group in ("Remote", "RecentlySaved", "SearchFor", "Tags"))
+    rows = [(named("pc"), "", PC.as_uri()), (named("home"), "-home", Path.home().as_uri()), *((name, "-" + icon, url) for name, icon, url in folders),
+            (desktop.name, "-desktop", desktop.as_uri()), (named("disk"), "-disk", "file:///"), (named("trash"), "-trash", "trash:/")]
+    places.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE xbel>\n'
+                      '<xbel xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks" xmlns:kdepriv="http://www.kde.org/kdepriv">\n'
+                      f' <info>\n  <metadata owner="http://www.kde.org">\n   <kde_places_version>4</kde_places_version>\n{hidden}'
+                      "   <withBaloo>true</withBaloo>\n  </metadata>\n </info>\n"
+                      + "".join(place(*row) for row in rows) + "</xbel>\n")
+
+    # Last: its presence tells that the account is ready.
+    PC.mkdir(parents=True, exist_ok=True)
+    entries = [*folders, (named("disk"), "disk", "file:///"), (named("network"), "network", "remote:/")]
+    for number, entry in enumerate(entries, 1):
+        link(number, *entry)
+    (PC / ".directory").write_text("[Dolphin]\nSortRole=modificationtime\nTimestamp=2027,1,1,0,0,0\nVersion=4\n\n[Settings]\nHiddenFilesShown=false\n")
+
+
+if __name__ == "__main__":
+    main()

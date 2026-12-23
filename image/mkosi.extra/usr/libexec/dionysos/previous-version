@@ -1,0 +1,39 @@
+#!/bin/sh
+# previous-version check | restore
+# "restore" gives the running version no attempt left, so the boot menu prefers the other one.
+set -eu
+
+current=$(. /usr/lib/os-release && echo "$IMAGE_VERSION")
+started=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^root=PARTLABEL=dionysos_//p')
+[ "$current" = "$started" ] || { echo "Unknown running version" >&2; exit 1; }
+
+case "${1:-}" in
+check)
+    # The start files are only readable by root; the slots show the same thing.
+    for slot in /dev/disk/by-partlabel/dionysos_[0-9]*; do
+        [ "$slot" = "/dev/disk/by-partlabel/dionysos_$current" ] || exit 0
+    done
+    exit 1
+    ;;
+restore)
+    folder=$(bootctl --print-boot-path)/EFI/Linux
+    other= file=
+    for candidate in "$folder"/dionysos_*.efi; do
+        case "${candidate##*/}" in
+        "dionysos_$current.efi" | "dionysos_$current+"*) file=$candidate ;;
+        *+0-*) ;;
+        *) other=$candidate ;;
+        esac
+    done
+    [ -n "$file" ] && [ -n "$other" ] || { echo "No other version to start" >&2; exit 1; }
+    mkdir -p /var/lib/dionysos/boot
+    echo "dionysos_$current+0-1.efi" > /var/lib/dionysos/boot/left
+    mv "$file" "$folder/dionysos_$current+0-1.efi"
+    sync
+    systemctl reboot
+    ;;
+*)
+    echo "Usage: previous-version check | restore" >&2
+    exit 2
+    ;;
+esac

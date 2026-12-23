@@ -1,0 +1,46 @@
+#!/bin/sh
+# Show a desktop message: notify restart | repaired | installed NAMES
+set -eu
+
+case "${LANG:-}" in fr*) french=1 ;; *) french= ;; esac
+
+send() {
+    busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications \
+        org.freedesktop.Notifications Notify 'susssasa{sv}i' \
+        DionysOS 0 dionysos "$1" "$2" 0 1 urgency y 1 0 >/dev/null
+}
+
+case "${1:-}" in
+restart)
+    if [ "$french" ]; then
+        send "Mise à jour prête" "Redémarrez pour terminer."
+    else
+        send "Update ready" "Restart to finish."
+    fi
+    ;;
+repaired)
+    event=/var/lib/dionysos/boot/repaired
+    seen=${XDG_STATE_HOME:-$HOME/.local/state}/dionysos-repair-seen
+    [ -e "$event" ] || exit 0
+    [ ! -e "$seen" ] || [ "$event" -nt "$seen" ] || exit 0
+    sleep 5
+    if [ "$french" ]; then
+        send "Version précédente restaurée" "Vos fichiers n'ont pas changé."
+    else
+        send "Previous version restored" "Your files have not changed."
+    fi
+    mkdir -p "$(dirname "$seen")"
+    touch "$seen"
+    ;;
+installed)
+    if [ "$french" ]; then
+        send "Installation terminée" "$2"
+    else
+        send "Installation finished" "$2"
+    fi
+    ;;
+*)
+    echo "Usage: notify restart | repaired | installed NAMES" >&2
+    exit 2
+    ;;
+esac

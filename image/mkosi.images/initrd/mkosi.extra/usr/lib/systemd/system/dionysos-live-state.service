@@ -1,0 +1,14 @@
+[Unit]
+Description=Keep the changes of a trial in memory
+DefaultDependencies=no
+ConditionKernelCommandLine=dionysos.live
+Requires=sysroot.mount
+After=sysroot.mount
+Before=initrd-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=mount -t tmpfs -o size=60%,mode=0755 tmpfs /sysroot/var
+ExecStart=cp -a /sysroot/usr/share/factory/var/. /sysroot/var/
+ExecStart=mkdir -p /sysroot/var/home /sysroot/var/lib/dionysos/etc /sysroot/var/lib/dionysos/etc-work

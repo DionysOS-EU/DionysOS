@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+useradd --create-home --shell /bin/bash --groups sudo test
+echo test:test | chpasswd
+echo 'test ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/test
+mkdir -p /var/home
+mv /home/test /var/home/
+systemctl enable ssh.service
+sed -i "s|iif lo accept|iif lo accept\n        tcp dport 22 accept|" /etc/nftables.conf

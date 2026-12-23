@@ -1,0 +1,16 @@
+[Transfer]
+ProtectVersion=%A
+Verify=yes
+
+[Source]
+Type=url-file
+Path=http://10.0.2.2:8088/
+MatchPattern=dionysos_@v.root.xz
+
+[Target]
+Type=partition
+Path=auto
+MatchPattern=dionysos_@v
+MatchPartitionType=root
+ReadOnly=1
+InstancesMax=2

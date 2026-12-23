@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Name[de]=Store
+Name[es]=Tienda
+Name[fr]=Magasin
+Name[it]=Negozio
+GenericName=Agora
+Comment=Find, install, and remove apps
+Comment[de]=Apps finden, installieren und entfernen
+Comment[es]=Buscar, instalar y quitar aplicaciones
+Comment[fr]=Trouver, installer et supprimer des applications
+Comment[it]=Trovare, installare e rimuovere applicazioni
+Exec=dionysos-store %F
+Icon=plasmadiscover
+Categories=Qt;KDE;System;
+Keywords=app store;shop;install;app;agora;update;uninstall;programs;installer;mettre à jour;désinstaller;programmes;
+StartupWMClass=org.kde.discover

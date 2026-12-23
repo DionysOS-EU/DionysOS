@@ -1,0 +1,16 @@
+enable NetworkManager.service
+enable dionysos-app-catalog.service
+enable dionysos-app-update.timer
+enable dionysos-boot-check.service
+enable dionysos-find-repair.service
+enable dionysos-live.service
+enable dionysos-start-screen-end.service
+enable nftables.service
+enable sddm.service
+enable systemd-sysupdate.timer
+# NetworkManager does this work.
+disable systemd-networkd.service
+disable systemd-networkd-wait-online.service
+disable systemd-networkd.socket
+# It would contact fwupd.org every day without asking.
+disable fwupd-refresh.timer

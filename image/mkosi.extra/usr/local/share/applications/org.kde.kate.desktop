@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Kate
+Exec=kate %U
+Icon=kwrite
+NoDisplay=true

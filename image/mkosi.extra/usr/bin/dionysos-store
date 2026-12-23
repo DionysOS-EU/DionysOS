@@ -1,0 +1,6 @@
+#!/bin/sh
+# The store. Its catalog is downloaded when it opens for the first time, behind a window that says so.
+if ! ls /var/lib/flatpak/appstream/flathub/*/active >/dev/null 2>&1; then
+    qml6 /usr/share/dionysos/store/Main.qml || exit 0
+fi
+exec plasma-discover "$@"

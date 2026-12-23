@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Exec=dionysos-welcome --first-start
+NoDisplay=true
+OnlyShowIn=KDE;

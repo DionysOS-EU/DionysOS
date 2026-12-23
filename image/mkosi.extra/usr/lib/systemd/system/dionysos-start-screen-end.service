@@ -1,0 +1,11 @@
+[Unit]
+Description=End the start screen once the login screen draws
+After=sddm.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/dionysos/start-screen-end
+
+[Install]
+WantedBy=graphical.target

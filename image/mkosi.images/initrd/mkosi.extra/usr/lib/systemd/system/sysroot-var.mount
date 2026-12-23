@@ -1,0 +1,11 @@
+[Unit]
+DefaultDependencies=no
+ConditionKernelCommandLine=!dionysos.live
+Requires=sysroot.mount
+After=sysroot.mount
+Before=initrd-fs.target
+
+[Mount]
+What=/dev/disk/by-partlabel/dionysos-state
+Where=/sysroot/var
+Type=ext4

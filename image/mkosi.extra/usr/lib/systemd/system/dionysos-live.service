@@ -1,0 +1,13 @@
+[Unit]
+Description=Open the trial session of the USB stick
+ConditionKernelCommandLine=dionysos.live
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/dionysos/live-session
+
+[Install]
+WantedBy=multi-user.target

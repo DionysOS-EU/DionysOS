@@ -1,0 +1,2 @@
+# The system partitions are not disks for the user: hide them in the file manager.
+ENV{ID_PART_ENTRY_NAME}=="dionysos*|_empty|esp", ENV{UDISKS_IGNORE}="1"

@@ -1,0 +1,13 @@
+# Only runs while a new version is on trial: systemd-bless-boot then needs boot-complete.target.
+[Unit]
+Description=Check that this DionysOS version reaches the login screen
+Before=boot-complete.target
+FailureAction=reboot
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/dionysos/boot-check
+
+[Install]
+RequiredBy=boot-complete.target

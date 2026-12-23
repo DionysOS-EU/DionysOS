@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=DionysOS
+Exec=dionysos-welcome
+Icon=dionysos
+NoDisplay=true

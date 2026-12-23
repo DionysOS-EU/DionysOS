@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Security
+Name[de]=Sicherheit
+Name[es]=Seguridad
+Name[fr]=Sécurité
+Name[it]=Sicurezza
+GenericName=Athena
+GenericName[de]=Athene
+GenericName[es]=Atenea
+GenericName[fr]=Athéna
+GenericName[it]=Atena
+Comment=See what is protected, and which apps use the Internet
+Comment[de]=Sehen, was geschützt ist und welche Apps das Internet nutzen
+Comment[es]=Ver qué está protegido y qué aplicaciones usan Internet
+Comment[fr]=Voir ce qui est protégé et quelles applications utilisent Internet
+Comment[it]=Vedere cosa è protetto e quali app usano Internet
+Exec=dionysos-security
+Icon=dionysos-athena
+Categories=System;
+Keywords=antivirus;virus;firewall;defender;pare-feu;protection;Virenschutz;cortafuegos;

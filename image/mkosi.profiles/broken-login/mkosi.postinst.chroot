@@ -1,0 +1,4 @@
+#!/bin/sh
+# Test only: a version that never shows the login screen.
+set -eu
+systemctl mask sddm.service

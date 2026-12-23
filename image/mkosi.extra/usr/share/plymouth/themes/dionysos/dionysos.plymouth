@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=DionysOS
+Description=The logo, and a line that paints itself
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/dionysos/start
+ScriptFile=/usr/share/plymouth/themes/dionysos/dionysos.script

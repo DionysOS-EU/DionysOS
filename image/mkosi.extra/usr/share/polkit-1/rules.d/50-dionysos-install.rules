@@ -1,0 +1,6 @@
+// Only the trial account of a USB stick may install without a password: it has none.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.dionysos.install" && subject.active && subject.local && subject.user == "trial") {
+        return polkit.Result.YES;
+    }
+});

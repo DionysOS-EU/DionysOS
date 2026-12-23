@@ -1,0 +1,9 @@
+# Before the desktop, which writes KDE's own list of places when it finds none.
+[Unit]
+Description=Prepare a new account
+ConditionPathExists=!%h/.local/share/dionysos/this-pc
+Before=plasma-plasmashell.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/dionysos/first-start

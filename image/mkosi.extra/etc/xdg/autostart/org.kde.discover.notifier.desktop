@@ -1,0 +1,5 @@
+# Apps update on their own every day (dionysos-app-update.timer).
+[Desktop Entry]
+Type=Application
+Name=Discover
+Hidden=true

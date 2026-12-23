@@ -1,0 +1,7 @@
+#!/bin/sh
+# Tell the desktop that a new system version is waiting for a restart.
+set -eu
+if /usr/lib/systemd/systemd-sysupdate pending >/dev/null; then
+    mkdir -p /run/dionysos
+    touch /run/dionysos/restart-needed
+fi

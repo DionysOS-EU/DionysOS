@@ -1,0 +1,74 @@
+# The logo on black, and a line that paints itself while the PC starts or stops.
+# The start file shows the same logo at the same place before Linux runs (branding/start/logo.bmp, image/ukify.conf).
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+width = Window.GetWidth();
+height = Window.GetHeight();
+
+page = Image("logo.png");
+left = Window.GetX() + Math.Int((width - page.GetWidth()) / 2);
+top = Window.GetY() + Math.Int((height - page.GetHeight()) / 2);
+logo = Sprite(page);
+logo.SetPosition(left, top, 1);
+
+line = Image("stroke.png");
+steps = 40;
+for (i = 1; i <= steps; i++)
+    painted[i] = line.Crop(0, 0, Math.Int(line.GetWidth() * i / steps), line.GetHeight());
+stroke = Sprite();
+stroke.SetPosition(left + Math.Int((page.GetWidth() - line.GetWidth()) / 2), top + 356, 2);
+
+# 50 times a second: 1.6 s to paint, a pause, then the line fades.
+tick = 0;
+shown = 0;
+fun refresh() {
+    t = tick % 140;
+    tick++;
+    if (t < 80) {
+        share = t / 80;
+        i = 1 + Math.Int(share * share * (3 - 2 * share) * (steps - 1));
+        if (i != shown) {
+            stroke.SetImage(painted[i]);
+            stroke.SetOpacity(1);
+            shown = i;
+        }
+    } else if (t >= 112) {
+        stroke.SetOpacity((139 - t) / 28);
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun place(sprite, image, share) {
+    sprite.SetImage(image);
+    sprite.SetPosition(Window.GetX() + (width - image.GetWidth()) / 2, Window.GetY() + height * share, 5);
+}
+
+message = Sprite();
+fun show_message(text) {
+    place(message, Image.Text(text, 0.96, 0.95, 0.91, 1, "Alegreya Sans 16"), 0.86);
+}
+fun hide_message(text) {
+    message.SetImage(Image.Text("", 0, 0, 0));
+}
+Plymouth.SetMessageFunction(show_message);
+Plymouth.SetHideMessageFunction(hide_message);
+
+question = Sprite();
+answer = Sprite();
+fun ask(prompt, count) {
+    dots = "";
+    for (i = 0; i < count; i++)
+        dots += "•";
+    place(question, Image.Text(prompt, 0.7, 0.68, 0.64, 1, "Alegreya Sans 18"), 0.82);
+    place(answer, Image.Text(dots, 0.96, 0.95, 0.91, 1, "Alegreya Sans 24"), 0.88);
+    question.SetOpacity(1);
+    answer.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(ask);
+fun answered() {
+    question.SetOpacity(0);
+    answer.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(answered);

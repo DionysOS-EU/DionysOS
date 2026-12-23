@@ -1,0 +1,5 @@
+#!/bin/sh
+# Keep the initial /var in the system: a trial from a USB stick and a new installation start from it.
+set -eu
+mkdir -p /usr/share/factory
+cp -a /var /usr/share/factory/var

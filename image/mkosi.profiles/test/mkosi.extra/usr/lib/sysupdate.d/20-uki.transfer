@@ -1,0 +1,18 @@
+[Transfer]
+ProtectVersion=%A
+Verify=yes
+
+[Source]
+Type=url-file
+Path=http://10.0.2.2:8088/
+MatchPattern=dionysos_@v.efi
+
+[Target]
+Type=regular-file
+Path=/EFI/Linux
+PathRelativeTo=boot
+MatchPattern=dionysos_@v+@l-@d.efi dionysos_@v+@l.efi dionysos_@v.efi
+Mode=0644
+TriesLeft=2
+TriesDone=0
+InstancesMax=2

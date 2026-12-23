@@ -1,0 +1,12 @@
+# Settings changed on this PC are kept apart from those of the system image.
+[Unit]
+DefaultDependencies=no
+Requires=sysroot-var.mount
+After=sysroot-var.mount dionysos-live-state.service
+Before=initrd-fs.target
+
+[Mount]
+What=overlay
+Where=/sysroot/etc
+Type=overlay
+Options=lowerdir=/sysroot/etc,upperdir=/sysroot/var/lib/dionysos/etc,workdir=/sysroot/var/lib/dionysos/etc-work

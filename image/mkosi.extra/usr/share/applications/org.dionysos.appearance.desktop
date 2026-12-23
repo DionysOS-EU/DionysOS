@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Appearance
+Name[de]=Aussehen
+Name[es]=Apariencia
+Name[fr]=Apparence
+Name[it]=Aspetto
+Comment=Style, colors, and background
+Comment[fr]=Style, couleurs et fond d'écran
+Exec=dionysos-appearance
+Icon=preferences-desktop-theme
+Categories=System;
+Keywords=theme;wallpaper;background;dark;light;color;personalize;thème;fond d'écran;sombre;clair;couleur;personnaliser;

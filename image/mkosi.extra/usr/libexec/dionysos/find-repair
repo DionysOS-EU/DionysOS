@@ -1,0 +1,13 @@
+#!/bin/sh
+# A start file with no attempt left ("+0-2.efi") belongs to a version that failed,
+# unless the user left it with System Restore.
+set -eu
+state=/var/lib/dionysos/boot
+mkdir -p "$state"
+for failed in "$(bootctl --print-boot-path)"/EFI/Linux/*+0-*.efi; do
+    [ -e "$failed" ] || continue
+    name=${failed##*/}
+    if [ "$(cat "$state/left" 2>/dev/null)" != "$name" ] && [ "$(cat "$state/repaired" 2>/dev/null)" != "$name" ]; then
+        echo "$name" > "$state/repaired"
+    fi
+done

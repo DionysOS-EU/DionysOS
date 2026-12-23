@@ -1,0 +1,12 @@
+[Unit]
+Description=Load the app catalog before the first login
+ConditionPathExists=!/var/lib/flatpak/repo/flathub.trustedkeys.gpg
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+# As root, any flatpak command reads /etc/flatpak/remotes.d. A user's command cannot.
+ExecStart=/usr/bin/flatpak remotes --system
+
+[Install]
+WantedBy=multi-user.target

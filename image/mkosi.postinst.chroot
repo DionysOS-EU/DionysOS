@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="DionysOS (based on Debian)"/' /usr/lib/os-release
+# Win+Shift+S selects an area at once, as on Windows.
+mkdir -p /usr/local/share/kglobalaccel
+sed 's/^X-KDE-Shortcuts=Print,Meta+Shift+S$/X-KDE-Shortcuts=Print/; s/^X-KDE-Shortcuts=Meta+Shift+Print$/X-KDE-Shortcuts=Meta+Shift+S,Meta+Shift+Print/' \
+    /usr/share/kglobalaccel/org.kde.spectacle.desktop > /usr/local/share/kglobalaccel/org.kde.spectacle.desktop
+grep -q 'Meta+Shift+S,Meta+Shift+Print' /usr/local/share/kglobalaccel/org.kde.spectacle.desktop
+# Ctrl+Shift+Esc opens the task manager.
+sed 's/^X-KDE-Shortcuts=.*/&,Ctrl+Shift+Esc/' /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop \
+    > /usr/local/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop
+grep -q ',Ctrl+Shift+Esc$' /usr/local/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop
+# Plain names for the KDE apps. The entries of Debian are copied, never changed.
+python3 - "$SRCDIR/app-names" <<'PYTHON'
+import re
+import sys
+from pathlib import Path
+
+languages = ["", "[de]", "[es]", "[fr]", "[it]"]
+for line in Path(sys.argv[1]).read_text().splitlines():
+    if line.startswith("#"):
+        continue
+    app, *names = line.split("|")
+    words = names.pop() if len(names) > len(languages) else ""
+    entry = (Path("/usr/share/applications") / f"{app}.desktop").read_text()
+    main, *actions = re.split(r"(?=^\[)", entry.split("[Desktop Entry]", 1)[1], maxsplit=1, flags=re.MULTILINE)
+    main = re.sub(r"^(Generic)?Name(\[.*?\])?=.*\n", "", main, flags=re.MULTILINE)
+    main = re.sub(r"^(Keywords(?:\[.*?\])?=.*?);?$", rf"\1;{words}", main, flags=re.MULTILINE) if words else main
+    named = "".join(f"Name{language}={name}\n" for language, name in zip(languages, names))
+    Path(f"/usr/local/share/applications/{app}.desktop").write_text("[Desktop Entry]\n" + named + main.lstrip("\n") + "".join(actions))
+PYTHON
+# Which app opens which file or link: apps from the store ask this list.
+update-desktop-database --quiet /usr/share/applications /usr/local/share/applications

@@ -1,0 +1,71 @@
+{
+  "policies": {
+    "DNSOverHTTPS": {
+      "Enabled": true,
+      "Fallback": true,
+      "ProviderURL": "https://dns.quad9.net/dns-query"
+    },
+    "DisableFirefoxStudies": true,
+    "DisableTelemetry": true,
+    "DontCheckDefaultBrowser": true,
+    "EnableTrackingProtection": {
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "Value": true
+    },
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+        "installation_mode": "normal_installed"
+      }
+    },
+    "FirefoxHome": {
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
+      "SponsoredTopSites": false,
+      "Stories": false
+    },
+    "FirefoxSuggest": {
+      "ImproveSuggest": false,
+      "SponsoredSuggestions": false
+    },
+    "NoDefaultBookmarks": true,
+    "Preferences": {
+      "browser.newtabpage.activity-stream.showWeather": {
+        "Status": "default",
+        "Value": false
+      },
+      "media.webspeech.synth.dont_notify_on_error": {
+        "Status": "default",
+        "Value": true
+      }
+    },
+    "SearchEngines": {
+      "Add": [
+        {
+          "Description": "France",
+          "Name": "Qwant",
+          "URLTemplate": "https://www.qwant.com/?q={searchTerms}"
+        },
+        {
+          "Description": "Germany",
+          "Name": "Ecosia",
+          "URLTemplate": "https://www.ecosia.org/search?q={searchTerms}"
+        },
+        {
+          "Description": "Netherlands",
+          "Name": "Startpage",
+          "URLTemplate": "https://www.startpage.com/sp/search?query={searchTerms}"
+        }
+      ],
+      "Default": "Qwant"
+    },
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "MoreFromMozilla": false,
+      "SkipOnboarding": true
+    }
+  }
+}

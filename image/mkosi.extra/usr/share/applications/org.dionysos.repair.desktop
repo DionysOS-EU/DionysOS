@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Repair
+Name[de]=Reparatur
+Name[es]=Reparación
+Name[fr]=Réparation
+Name[it]=Riparazione
+GenericName=Ariadne
+GenericName[de]=Ariadne
+GenericName[es]=Ariadna
+GenericName[fr]=Ariane
+GenericName[it]=Arianna
+Comment=Go back to the previous version of the system
+Comment[de]=Zur vorherigen Version des Systems zurückkehren
+Comment[es]=Volver a la versión anterior del sistema
+Comment[fr]=Revenir à la version précédente du système
+Comment[it]=Tornare alla versione precedente del sistema
+Exec=dionysos-repair
+Icon=dionysos-repair
+Categories=System;
+Keywords=system restore;restore;rollback;undo;update;Systemwiederherstellung;restaurar;restauration du système;restaurer;annuler;ripristino;

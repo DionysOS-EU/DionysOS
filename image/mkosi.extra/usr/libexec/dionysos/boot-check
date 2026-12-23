@@ -1,0 +1,17 @@
+#!/bin/sh
+# Succeed once the login screen has been up for five seconds.
+set -eu
+
+elapsed=0 steady=0
+while [ "$elapsed" -lt 90 ]; do
+    if systemctl -q is-active display-manager.service && { pgrep -f sddm-greeter || pgrep -x plasmashell; } >/dev/null; then
+        steady=$((steady + 1))
+    else
+        steady=0
+    fi
+    [ "$steady" -lt 5 ] || exit 0
+    sleep 1
+    elapsed=$((elapsed + 1))
+done
+echo "The login screen did not appear" >&2
+exit 1
