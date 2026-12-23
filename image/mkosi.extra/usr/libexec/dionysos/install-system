@@ -1,0 +1,270 @@
+#!/usr/bin/python3
+"""Install DionysOS from a USB stick.
+
+  install-system disks          print, as JSON, the disks and what can be done with each
+  install-system run ANSWERS    install; ANSWERS is a JSON file, deleted once read
+
+"beside" only adds partitions in free space. "whole" empties the disk.
+"""
+import json
+import os
+import pwd
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+WORK = Path("/run/dionysos-install")
+TARGET = WORK / "target"
+GIB = 1024**3
+STATE_TYPE = "6f1d3c52-8a0e-4c57-9b7e-d1025e5a7e01"
+# Start files, two system slots, and enough room for a few apps.
+MINIMUM = 32 * GIB
+
+
+class Refused(Exception):
+    pass
+
+
+def run(*command, **options):
+    return subprocess.run([str(part) for part in command], check=True, text=True, **options)
+
+
+def read(*command):
+    return run(*command, stdout=subprocess.PIPE).stdout
+
+
+def say(step):
+    print(step, flush=True)
+
+
+def version():
+    line = next(line for line in Path("/usr/lib/os-release").read_text().splitlines()
+                if line.startswith("IMAGE_VERSION="))
+    return line.split("=", 1)[1].strip('"')
+
+
+def definitions(mode, number):
+    """Partitions to create, in the format of systemd-repart."""
+    start = "esp" if mode == "whole" else "xbootldr"
+    return {
+        "10-start.conf": f"Type={start}\nLabel=dionysos-start\nFormat=vfat\nSizeMinBytes=1G\nSizeMaxBytes=1G\n",
+        "20-root-a.conf": f"Type=root\nLabel=dionysos_{number}\nReadOnly=yes\nSizeMinBytes=6G\nSizeMaxBytes=6G\n"
+                          f"CopyBlocks=/dev/disk/by-partlabel/dionysos-live_{number}\n",
+        "21-root-b.conf": "Type=root\nLabel=_empty\nReadOnly=yes\nSizeMinBytes=6G\nSizeMaxBytes=6G\n",
+        "30-state.conf": f"Type={STATE_TYPE}\nLabel=dionysos-state\nFormat=ext4\nSizeMinBytes=16G\n"
+                         "CopyFiles=/usr/share/factory/var:/\n"
+                         "MakeDirectories=/home /lib/dionysos/etc /lib/dionysos/etc-work\n",
+    }
+
+
+def repart(disk, mode, dry_run):
+    folder = WORK / "repart.d"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for name, text in definitions(mode, version()).items():
+        (folder / name).write_text("[Partition]\n" + text)
+    return json.loads(read("systemd-repart", f"--definitions={folder}", f"--dry-run={'yes' if dry_run else 'no'}",
+                           f"--empty={'force' if mode == 'whole' else 'refuse'}", "--json=short", "--pretty=no", disk))
+
+
+def check_plan(plan):
+    """Return our partitions, in order. Stop unless they are all new and every other one stays as it is."""
+    ours = sorted((part for part in plan if part["file"]), key=lambda part: part["file"])
+    others = [part for part in plan if not part["file"]]
+    if len(ours) != 4 or any(part["activity"] != "create" for part in ours):
+        raise Refused("one of our partitions would replace an existing one")
+    if any(part["activity"] != "unchanged" or part["raw_size"] != part["old_size"] for part in others):
+        raise Refused("an existing partition would change")
+    return ours
+
+
+def table(disk):
+    return json.loads(read("sfdisk", "--json", disk))["partitiontable"]["partitions"]
+
+
+def list_devices():
+    # Without --tree, lsblk lists partitions beside their disk, and every disk looks empty.
+    return json.loads(read("lsblk", "--json", "--tree", "--bytes", "--output",
+                           "NAME,PATH,SIZE,MODEL,SERIAL,TYPE,RO,PARTLABEL,FSTYPE,PTTYPE"))["blockdevices"]
+
+
+def is_stick(disk):
+    return any((part["partlabel"] or "").startswith("dionysos-live") for part in disk.get("children", []))
+
+
+def is_empty(disk):
+    return not disk.get("children") and not disk["pttype"] and not disk["fstype"]
+
+
+def disks():
+    listed = list_devices()
+    if not any(is_stick(disk) for disk in listed):
+        raise Refused("the USB stick was not recognized")
+    found = []
+    for disk in listed:
+        parts = disk.get("children", [])
+        if disk["type"] != "disk" or disk["ro"] or re.match(r"/dev/(zram|loop|fd)", disk["path"]):
+            continue
+        if is_stick(disk):
+            continue
+        windows = any(part["fstype"] in ("ntfs", "BitLocker") for part in parts)
+        beside = False
+        if parts and disk["size"] >= MINIMUM:
+            try:
+                check_plan(repart(disk["path"], "beside", dry_run=True))
+                beside = any(part["type"].lower() == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" for part in table(disk["path"]))
+            except (Refused, subprocess.CalledProcessError, KeyError):
+                pass
+        found.append({"path": disk["path"], "size": disk["size"], "model": (disk["model"] or "").strip(),
+                      "serial": disk["serial"] or "", "empty": is_empty(disk), "windows": windows,
+                      "beside": beside, "whole": disk["size"] >= MINIMUM})
+    return found
+
+
+def check_answers(answers):
+    patterns = {"user": r"[a-z][a-z0-9-]{0,30}", "locale": r"[a-z]{2,3}_[A-Z]{2}\.UTF-8", "keyboard": r"[a-z]{2,3}",
+                "timezone": r"[A-Za-z_]+(/[A-Za-z_-]+){1,2}", "mode": r"whole|beside"}
+    for name, pattern in patterns.items():
+        if not re.fullmatch(pattern, answers[name]):
+            raise Refused(f"invalid {name}")
+    if not answers["password"] or any(c in answers["password"] + answers["name"] for c in "\n\r\0"):
+        raise Refused("invalid password or name")
+    if re.search(r"[:,=]", answers["name"]):
+        raise Refused("invalid name")
+    # Names such as sda can move between two starts: the disk must be the one that was shown.
+    chosen = [disk for disk in disks() if disk["path"] == answers["disk"]]
+    if not chosen or any(chosen[0][key] != answers[key] for key in ("serial", "size")):
+        raise Refused("disk changed")
+    if not chosen[0][answers["mode"]]:
+        raise Refused("disk not suitable")
+
+
+def mount_target(nodes, whole, disk):
+    start, root, _, state = nodes
+    TARGET.mkdir(parents=True, exist_ok=True)
+    run("mount", "-o", "ro", root, TARGET)
+    run("mount", state, TARGET / "var")
+    run("mount", "--bind", TARGET / "var/home", TARGET / "home")
+    changes = TARGET / "var/lib/dionysos"
+    run("mount", "-t", "overlay", "-o",
+        f"lowerdir={TARGET}/etc,upperdir={changes}/etc,workdir={changes}/etc-work", "overlay", TARGET / "etc")
+    boot = WORK / "boot"
+    boot.mkdir(exist_ok=True)
+    run("mount", "-o", "umask=0077", start, boot)
+    if whole:
+        return boot, boot
+    esp = next(part["node"] for part in table(disk)
+               if part["type"].lower() == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b")
+    (WORK / "esp").mkdir(exist_ok=True)
+    run("mount", "-o", "umask=0077", esp, WORK / "esp")
+    return WORK / "esp", boot
+
+
+def install_start(esp, boot, whole):
+    command = ["bootctl", "install", f"--esp-path={esp}", "--no-pager"]
+    if not whole:
+        command.append(f"--boot-path={boot}")
+    # bootctl replaces the fallback start file, which belongs to Windows on a shared disk.
+    fallback = esp / "EFI/BOOT/BOOTX64.EFI"
+    original = fallback.read_bytes() if fallback.exists() else None
+    run(*command, stdout=subprocess.DEVNULL)
+    if original is not None:
+        fallback.write_bytes(original)
+    (boot / "EFI/Linux").mkdir(parents=True, exist_ok=True)
+    name = f"dionysos_{version()}.efi"
+    shutil.copy(f"/boot/dionysos/{name}", boot / "EFI/Linux" / name)
+    # Beside Windows, leave time to choose.
+    (esp / "loader/loader.conf").write_text(f"timeout {0 if whole else 5}\nconsole-mode keep\neditor no\n")
+
+
+def copy_look(user):
+    """The look chosen in the installer, on the trial desktop, becomes the one of the new account."""
+    home, trial = TARGET / "home" / user, Path(pwd.getpwuid(int(os.environ["PKEXEC_UID"])).pw_dir)
+    owner = home.stat()
+    for name in ("dionysosrc", "kdeglobals", "plasmarc"):
+        if (trial / ".config" / name).is_file():
+            (home / ".config").mkdir(exist_ok=True)
+            shutil.copyfile(trial / ".config" / name, home / ".config" / name)
+            os.chown(home / ".config" / name, owner.st_uid, owner.st_gid)
+            os.chown(home / ".config", owner.st_uid, owner.st_gid)
+    shown = Path("/var/lib/dionysos/look") / trial.name
+    if shown.is_file():
+        public = TARGET / "var/lib/dionysos/look"
+        public.mkdir(parents=True, exist_ok=True)
+        public.chmod(0o1777)
+        shutil.copyfile(shown, public / user)
+        os.chown(public / user, owner.st_uid, owner.st_gid)
+
+
+def configure(answers):
+    etc = TARGET / "etc"
+    (etc / "locale.conf").write_text(f"LANG={answers['locale']}\n")
+    (etc / "localtime").unlink(missing_ok=True)
+    (etc / "localtime").symlink_to(f"../usr/share/zoneinfo/{answers['timezone']}")
+    (etc / "default/keyboard").write_text(f'XKBMODEL="pc105"\nXKBLAYOUT="{answers["keyboard"]}"\n')
+    (etc / "xdg/kxkbrc").write_text(f"[Layout]\nLayoutList={answers['keyboard']}\nUse=true\n")
+    run("useradd", "--root", TARGET, "--create-home", "--shell", "/bin/bash", "--groups", "sudo",
+        "--comment", answers["name"], answers["user"])
+    run("chroot", TARGET, "chpasswd", input=f"{answers['user']}:{answers['password']}\n")
+    copy_look(answers["user"])
+    networks = Path("/etc/NetworkManager/system-connections")
+    if networks.is_dir():
+        shutil.copytree(networks, etc / "NetworkManager/system-connections", dirs_exist_ok=True)
+
+
+def install(answers):
+    check_answers(answers)
+    whole, disk = answers["mode"] == "whole", answers["disk"]
+    before = None if whole else table(disk)
+    check_plan(repart(disk, answers["mode"], dry_run=True))
+    say("copy")
+    plan = repart(disk, answers["mode"], dry_run=False)
+    run("udevadm", "settle")
+    if before is not None:
+        after = {part["node"]: part for part in table(disk)}
+        if any(after.get(part["node"]) != part for part in before):
+            raise Refused("an existing partition changed")
+    say("start")
+    try:
+        esp, boot = mount_target([part["node"] for part in check_plan(plan)], whole, disk)
+        install_start(esp, boot, whole)
+        say("account")
+        configure(answers)
+        run("sync")
+    finally:
+        subprocess.run(["umount", "--recursive", TARGET], stderr=subprocess.DEVNULL)
+        for name in ("boot", "esp"):
+            subprocess.run(["umount", WORK / name], stderr=subprocess.DEVNULL)
+    say("done")
+
+
+def main():
+    if "dionysos.live" not in Path("/proc/cmdline").read_text().split():
+        sys.exit("The installer only runs from a USB stick")
+    os.umask(0o022)
+    WORK.mkdir(exist_ok=True)
+    if sys.argv[1:] == ["disks"]:
+        try:
+            print(json.dumps(disks()))
+        except Refused as error:
+            sys.exit(str(error))
+    elif len(sys.argv) == 3 and sys.argv[1] == "run":
+        path = Path(sys.argv[2])
+        try:
+            try:
+                answers = json.loads(path.read_text())
+            finally:
+                path.unlink(missing_ok=True)
+            install(answers)
+        except (Refused, subprocess.CalledProcessError, OSError, KeyError, ValueError, StopIteration) as error:
+            print(error, file=sys.stderr)
+            say("failed")
+            sys.exit(1)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,68 @@
+#!/usr/bin/python3
+"""Install apps of the DionysOS catalog one after the other.
+
+install-apps NAME...     from the welcome screen, which reads their state in $XDG_RUNTIME_DIR/dionysos-apps
+install-apps --wanted    those chosen in the installer, once the PC is online
+"""
+import configparser
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HOME = Path.home()
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "dionysosrc"
+LINKS = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "applications"
+CATALOG = Path("/usr/lib/x86_64-linux-gnu/qt6/qml/DionysOS/catalog.js")
+STATE = Path(os.environ["XDG_RUNTIME_DIR"]) / "dionysos-apps"
+
+
+def install(name, app):
+    """Return whether it worked. A web app is a shortcut in the menu."""
+    if "id" in app:
+        return subprocess.run(["flatpak", "install", "--system", "--noninteractive", "--assumeyes", "flathub", app["id"]]).returncode == 0
+    LINKS.mkdir(parents=True, exist_ok=True)
+    (LINKS / f"org.dionysos.web.{name}.desktop").write_text(
+        f"[Desktop Entry]\nType=Application\nName={app['name']}\nExec=xdg-open {app['url']}\nIcon={app['icon']}\nCategories=Network;\n")
+    return True
+
+
+def online():
+    asked = subprocess.run(["nmcli", "--terse", "--fields", "CONNECTIVITY", "general"], capture_output=True, text=True)
+    return asked.stdout.strip() in ("full", "unknown")
+
+
+def main(names):
+    config = configparser.ConfigParser(interpolation=None, strict=False)
+    config.optionxform = str
+    config.read(CONFIG)
+    wanted = names == ["--wanted"]
+    if wanted:
+        names = config.get("Apps", "wanted", fallback="").strip('"').split()
+        if not names:
+            return
+        while not online():
+            time.sleep(20)
+    apps = json.loads(CATALOG.read_text().split("const catalog =")[1])["apps"]
+    names = [name for name in names if name in apps]
+    done = []
+    with STATE.open("w", buffering=1) as state:
+        for name in names:
+            state.write(f"{name} installing\n")
+            worked = install(name, apps[name])
+            state.write(f"{name} {'installed' if worked else 'failed'}\n")
+            done += [apps[name]["name"]] * worked
+    if wanted:
+        # Read again: the person may have changed the look meanwhile.
+        config.read(CONFIG)
+        config.remove_option("Apps", "wanted")
+        with CONFIG.open("w") as file:
+            config.write(file, space_around_delimiters=False)
+    if done:
+        subprocess.run(["/usr/libexec/dionysos/notify", "installed", ", ".join(done)], check=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

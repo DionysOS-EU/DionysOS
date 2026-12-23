@@ -1,0 +1,6 @@
+#!/bin/sh
+# Installer window. It only exists during a trial from a USB stick.
+grep -qw dionysos.live /proc/cmdline || exit 0
+umask 077
+export QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1
+exec qml6 /usr/share/dionysos/install/Main.qml

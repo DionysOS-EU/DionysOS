@@ -1,0 +1,12 @@
+#!/bin/sh
+# Welcome screen. With --first-start, it opens once per account.
+set -eu
+seen="${XDG_STATE_HOME:-$HOME/.local/state}/dionysos/welcome-seen"
+if [ "${1:-}" = --first-start ]; then
+    # During a trial from a USB stick, the installer opens instead.
+    ! grep -qw dionysos.live /proc/cmdline || exit 0
+    [ ! -e "$seen" ] || exit 0
+fi
+mkdir -p "${seen%/*}"
+touch "$seen"
+exec qml6 /usr/share/dionysos/welcome/Main.qml

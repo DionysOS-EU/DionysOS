@@ -1,0 +1,7 @@
+#!/bin/sh
+# trial-keyboard LAYOUT: change the keyboard of the running trial, and of nothing else.
+set -eu
+grep -qw dionysos.live /proc/cmdline || { echo "Only during a trial from a USB stick" >&2; exit 1; }
+kwriteconfig6 --file kxkbrc --group Layout --key Use true
+kwriteconfig6 --file kxkbrc --group Layout --key LayoutList "$1"
+busctl --user emit /Layouts org.kde.keyboard reloadConfig

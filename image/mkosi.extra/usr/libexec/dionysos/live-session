@@ -1,0 +1,10 @@
+#!/bin/sh
+# Create the account of a trial. It lives in memory, like everything else on the stick.
+set -eu
+useradd --create-home --comment DionysOS --shell /bin/bash --groups sudo trial
+passwd --delete trial >/dev/null
+mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=trial\nSession=plasma\n' > /etc/sddm.conf.d/50-trial.conf
+install -d -o trial -g trial /home/trial/.config
+printf '[Daemon]\nAutolock=false\nLockOnResume=false\n' > /home/trial/.config/kscreenlockerrc
+chown trial:trial /home/trial/.config/kscreenlockerrc
