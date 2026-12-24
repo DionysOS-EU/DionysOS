@@ -32,12 +32,14 @@ PlasmoidItem {
             radius: 7
             color: Theme.text
             opacity: dialog.visible ? 0.11 : area.containsMouse ? 0.09 : 0
-            Behavior on opacity { NumberAnimation { duration: 120 } }
+            Behavior on opacity { Brief {} }
         }
         Row {
             id: icons
             anchors.centerIn: parent
             spacing: 10
+            scale: area.pressed ? 0.86 : 1
+            Behavior on scale { Brief { easing.type: Easing.OutBack } }
             Repeater {
                 model: [services.networkIcon, services.soundIcon, services.hasBattery ? services.batteryIcon : ""].filter(Boolean)
                 Kirigami.Icon { required property string modelData; width: 22; height: 22; source: modelData; isMask: true; color: Theme.text }

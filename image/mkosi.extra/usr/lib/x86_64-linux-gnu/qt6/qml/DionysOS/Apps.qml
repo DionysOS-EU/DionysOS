@@ -7,7 +7,9 @@ import "catalog.js" as Catalog
 Item {
     id: picker
 
-    readonly property var t: Texts.forLanguage(Qt.locale().name)
+    // The installer gives the language chosen there: the one of the USB stick stays that of the program.
+    property string language: Qt.locale().name
+    readonly property var t: Texts.forLanguage(language)
     readonly property var catalog: Catalog.catalog
     property var chosen: []
     property var states: ({}) // app: installing, installed, or failed

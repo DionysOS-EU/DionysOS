@@ -1,6 +1,7 @@
 pragma Singleton
 import QtCore
 import QtQuick
+import org.kde.kirigami as Kirigami
 
 // Colors, fonts, and pictures shared by every DionysOS screen. The rules are in STYLE.md of the branding repository.
 // The colors are those chosen by the user, so that our screens and the apps always match.
@@ -37,6 +38,10 @@ QtObject {
     readonly property bool dark: ground.hslLightness < 0.5
     readonly property color alert: dark ? "#FF8A8A" : "#B3261E"
     readonly property string font: "Alegreya Sans"
+    // Animations, in milliseconds. The same switch as the rest of the desktop: "Animations" in Appearance.
+    readonly property bool moves: Kirigami.Units.longDuration > 1
+    readonly property int brief: moves ? 110 : 0
+    readonly property int usual: moves ? 180 : 0
     readonly property string pictures: "file:///usr/share/dionysos/"
     readonly property string paint: pictures + "paint/"
 

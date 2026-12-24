@@ -20,6 +20,9 @@ GridView {
         currentIndex = index;
         lit = true;
     }
+    function settle() {
+        settling.restart();
+    }
     // Moves the choice. Returns false when it would leave the view.
     function move(dx, dy) {
         if (!lit) {
@@ -40,14 +43,19 @@ GridView {
         }
     }
 
-    onVisibleChanged: settling.restart()
-    onContentYChanged: settling.restart()
+    onVisibleChanged: settle()
+    onContentYChanged: settle()
     Timer { id: settling; interval: 350 }
 
     clip: true
     boundsBehavior: Flickable.StopAtBounds
     highlightFollowsCurrentItem: false
     keyNavigationEnabled: false
+
+    // An app pinned or removed: the others make room. Results change at each letter, and must not dance.
+    add: Transition { enabled: !view.row; Brief { properties: "opacity,scale"; from: 0; to: 1 } }
+    remove: Transition { enabled: !view.row; Brief { properties: "opacity,scale"; to: 0 } }
+    displaced: Transition { enabled: !view.row; NumberAnimation { properties: "x,y"; duration: Theme.usual; easing.type: Easing.OutCubic } }
 
     delegate: Tile {
         width: view.cellWidth

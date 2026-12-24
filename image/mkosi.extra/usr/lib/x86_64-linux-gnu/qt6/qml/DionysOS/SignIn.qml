@@ -26,15 +26,21 @@ FocusScope {
 
     anchors.fill: parent
 
-    NumberAnimation on opacity { from: 0; to: 1; duration: 400; easing.type: Easing.OutCubic }
-    NumberAnimation { id: gone; target: signIn; property: "opacity"; to: 0; duration: 180 }
+    // The time comes down and the password comes up; both leave the way they came.
+    property real away: 1
+
+    opacity: 1 - away
+    NumberAnimation on away { to: 0; duration: Theme.moves ? 450 : 0; easing.type: Easing.OutCubic }
+    NumberAnimation { id: gone; target: signIn; property: "away"; to: 1; duration: Theme.usual; easing.type: Easing.InCubic }
 
     Clock {
+        transform: Translate { y: -28 * signIn.away }
         anchors.horizontalCenter: parent.horizontalCenter
         y: signIn.height * 0.12
         unit: signIn.unit
     }
     Column {
+        transform: Translate { y: 28 * signIn.away }
         anchors.horizontalCenter: parent.horizontalCenter
         y: signIn.height * 0.54
         spacing: 12 * signIn.unit

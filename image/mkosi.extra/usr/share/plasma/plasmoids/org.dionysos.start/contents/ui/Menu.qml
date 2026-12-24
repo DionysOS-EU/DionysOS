@@ -16,10 +16,19 @@ FocusScope {
     required property var t
     property bool listing: false // all apps
     readonly property bool searching: search.length > 0
+    readonly property Item sheet: searching ? found : listing ? everything : home
+    property Item sheetBefore: home
     readonly property Item view: searching ? (answer.lit ? answer : results) : listing ? all : pinned.lit || !recent.lit ? pinned : recent
 
-
     signal done()
+
+    onSheetChanged: {
+        // All apps are to the right of the first page. Results take its place.
+        arrive.pages = [sheet];
+        arrive.play(sheet === found || sheetBefore === found ? 0 : sheet === everything ? 1 : -1);
+        sheetBefore = sheet;
+    }
+    Arrive { id: arrive; pages: [home] }
 
     Settings {
         id: offers
@@ -33,7 +42,11 @@ FocusScope {
         listing = false;
         pinned.lit = recent.lit = false;
         pinned.positionViewAtBeginning();
+        pinned.settle();
+        recent.settle();
         search.forceActiveFocus();
+        arrive.complete();
+        strip.restart();
     }
     function move(dx, dy) {
         if (view.move(dx, dy) || listing) {
@@ -145,15 +158,25 @@ FocusScope {
     KCoreAddons.KUser { id: user }
     Sessions.SessionManagement { id: session }
 
-    Paint {
-        visible: Theme.painted
-        x: -7
+    Item {
+        id: edge
+        anchors { right: parent.right; rightMargin: -7 }
         y: -7
-        width: parent.width + 14
+        width: menu.width + 14
         height: 20
-        piece: "strip"
-        // Only a decoration on the light menu: paler than the accent.
-        color: Theme.dark ? Theme.accent : Qt.hsla(Theme.accent.hslHue, Theme.accent.hslSaturation, Theme.accent.hslLightness + 0.2, 1)
+        clip: true
+        visible: Theme.painted
+
+        Paint {
+            anchors.right: parent.right
+            width: menu.width + 14
+            height: parent.height
+            piece: "strip"
+            // Only a decoration on the light menu: paler than the accent.
+            color: Theme.dark ? Theme.accent : Qt.hsla(Theme.accent.hslHue, Theme.accent.hslSaturation, Theme.accent.hslLightness + 0.2, 1)
+        }
+        // Painted while the menu comes up.
+        NumberAnimation { id: strip; target: edge; property: "width"; from: 0; to: menu.width + 14; duration: Theme.moves ? 340 : 0; easing.type: Easing.OutCubic }
     }
 
     component Title: Text {
@@ -204,8 +227,10 @@ FocusScope {
         anchors { left: parent.left; right: parent.right; top: search.bottom; bottom: footer.top; leftMargin: 32; rightMargin: 32; topMargin: 24; bottomMargin: 12 }
 
         Item {
-            anchors.fill: parent
-            visible: !menu.searching && !menu.listing
+            id: home
+            width: parent.width
+            height: parent.height
+            visible: menu.sheet === this
 
             Title { x: 26; y: 5; text: menu.t.pinned }
             PageButton { anchors.right: parent.right; anchors.rightMargin: 26; text: menu.t.all; onClicked: { menu.listing = true; all.choose(0); all.lit = false; search.forceActiveFocus(); } }
@@ -247,8 +272,10 @@ FocusScope {
             }
         }
         Item {
-            anchors.fill: parent
-            visible: !menu.searching && menu.listing
+            id: everything
+            width: parent.width
+            height: parent.height
+            visible: menu.sheet === this
 
             Title { x: 26; y: 5; text: menu.t.all }
             PageButton { anchors.right: parent.right; anchors.rightMargin: 26; back: true; text: menu.t.back; onClicked: { menu.listing = false; search.forceActiveFocus(); } }
@@ -263,8 +290,10 @@ FocusScope {
             }
         }
         Item {
-            anchors.fill: parent
-            visible: menu.searching
+            id: found
+            width: parent.width
+            height: parent.height
+            visible: menu.sheet === this
 
             Pages {
                 id: answer

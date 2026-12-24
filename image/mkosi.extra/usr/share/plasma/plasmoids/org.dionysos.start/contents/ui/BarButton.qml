@@ -9,6 +9,7 @@ Item {
     property bool open: false
     property bool plain: false
     readonly property alias hovered: area.containsMouse
+    readonly property alias pressed: area.pressed
 
     signal triggered()
 
@@ -22,7 +23,7 @@ Item {
         radius: 7
         color: Theme.text
         opacity: button.open ? 0.11 : area.containsMouse ? 0.09 : 0
-        Behavior on opacity { NumberAnimation { duration: 120 } }
+        Behavior on opacity { Brief {} }
     }
     MouseArea {
         id: area

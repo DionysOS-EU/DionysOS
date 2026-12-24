@@ -15,9 +15,14 @@ Rectangle {
     color: control.checked ? Theme.accent : Theme.field
     border.width: control.visualFocus ? 2 : 1
     border.color: control.visualFocus ? Theme.text : control.checked ? Theme.accent : Theme.dim
+    scale: control.down ? 0.86 : 1
+    Behavior on color { ColorAnimation { duration: Theme.brief } }
+    Behavior on scale { Brief {} }
 
     Rectangle {
-        visible: mark.control.checked && mark.round
+        visible: mark.round
+        scale: mark.control.checked ? 1 : 0
+        Behavior on scale { Brief { easing.type: Easing.OutBack } }
         anchors.centerIn: parent
         width: 8
         height: 8
@@ -25,7 +30,9 @@ Rectangle {
         color: Theme.overAccent
     }
     Symbol {
-        visible: mark.control.checked && !mark.round
+        visible: !mark.round
+        scale: mark.control.checked ? 1 : 0
+        Behavior on scale { Brief { easing.type: Easing.OutBack } }
         anchors.centerIn: parent
         width: 14
         name: "check"

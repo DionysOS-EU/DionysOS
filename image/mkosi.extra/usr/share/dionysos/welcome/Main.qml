@@ -10,6 +10,7 @@ ApplicationWindow {
 
     readonly property var t: Texts.forLanguage(Qt.locale().name)
     property int step: 0
+    property int stepBefore: 0
     property bool online: false
     property var states: ({})
     readonly property bool installing: Object.values(states).includes("installing")
@@ -22,6 +23,12 @@ ApplicationWindow {
     color: Theme.ground
     font.family: Theme.font
     visible: true
+
+    onStepChanged: {
+        arrive.play(step > stepBefore ? 1 : -1);
+        stepBefore = step;
+    }
+    Arrive { id: arrive; pages: [heading, page] }
 
     function run(command) {
         shell.connectSource(command);
@@ -93,6 +100,7 @@ ApplicationWindow {
             spacing: 20
 
             Label {
+                id: heading
                 Layout.fillWidth: true
                 text: window.t.steps[window.step].title
                 color: Theme.text
@@ -103,6 +111,7 @@ ApplicationWindow {
             }
 
             StackLayout {
+                id: page
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 currentIndex: window.step

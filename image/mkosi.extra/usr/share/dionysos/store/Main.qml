@@ -56,26 +56,7 @@ ApplicationWindow {
                     : window.french ? "Ouverture du Magasin" : "Opening the Store"
             }
         }
-        Rectangle {
-            Layout.fillWidth: true
-            visible: !window.failed
-            height: 6
-            radius: 3
-            color: Theme.raised
-            clip: true
-            Rectangle {
-                width: parent.width * 0.3
-                height: parent.height
-                radius: 3
-                color: Theme.accent
-                SequentialAnimation on x {
-                    loops: Animation.Infinite
-                    running: !window.failed
-                    NumberAnimation { from: 0; to: window.width * 0.6; duration: 900; easing.type: Easing.InOutCubic }
-                    NumberAnimation { to: 0; duration: 900; easing.type: Easing.InOutCubic }
-                }
-            }
-        }
+        Waiting { visible: !window.failed }
         Item { Layout.fillHeight: true }
         Button {
             Layout.alignment: Qt.AlignRight

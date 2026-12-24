@@ -19,4 +19,12 @@ sed 's/^import org.kde.plasma.plasmoid 2.0$/&\nimport DionysOS/
      s/renderShadow: Plasmoid.isContainment \&\& !renaming/& \&\& !main.pale/' "/$label" > "$DESTDIR/$label"
 [ "$(grep -c 'main.pale\|Theme.pale\|^import DionysOS$' "$DESTDIR/$label")" = 4 ]
 /usr/lib/qt6/libexec/qmlcachegen --only-bytecode -o "$DESTDIR/${label}c" "$DESTDIR/$label"
+# Icons of the taskbar: they give way under the finger, and spring back.
+task=usr/share/plasma/plasmoids/org.kde.plasma.taskmanager/contents/ui/Task.qml
+sed 's/^            active: task.highlighted$/&\
+            scale: leftTapHandler.pressed ? 0.8 : 1\
+            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }/' \
+    "/$task" > "$DESTDIR/$task"
+[ "$(grep -c 'leftTapHandler.pressed\|Behavior on scale' "$DESTDIR/$task")" = 2 ]
+/usr/lib/qt6/libexec/qmlcachegen --only-bytecode -o "$DESTDIR/${task}c" "$DESTDIR/$task"
 "$SRCDIR/style/build.sh" "$DESTDIR/usr/lib/x86_64-linux-gnu/qt6/plugins/styles"

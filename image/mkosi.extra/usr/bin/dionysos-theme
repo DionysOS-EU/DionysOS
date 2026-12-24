@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Change the look of the desktop. What is not given stays as it is.
 
-dionysos-theme [--mode dark|light] [--accent picture|#RRGGBB] [--picture ID|FILE] [--menu center|left] [--paint on|off] [--size 1.25]
+dionysos-theme [--mode dark|light] [--accent picture|#RRGGBB] [--picture ID|FILE] [--menu center|left] [--paint on|off] [--motion on|off] [--size 1.25]
 """
 import argparse
 import configparser
@@ -41,10 +41,15 @@ def main():
     parser.add_argument("--picture")
     parser.add_argument("--menu", choices=("center", "left"))
     parser.add_argument("--paint", choices=("on", "off"))
+    parser.add_argument("--motion", choices=("on", "off"))
     parser.add_argument("--size", type=float, choices=(1, 1.25, 1.5, 1.75, 2, 2.5, 3))
     args = parser.parse_args()
     if args.size:
         resize(args.size)
+    if args.motion:
+        # The switch of KDE: windows, taskbar, and apps follow it at once.
+        run("kwriteconfig6", "--notify", "--file", "kdeglobals", "--group", "KDE", "--key", "AnimationDurationFactor",
+            *(["0"] if args.motion == "off" else ["--delete"]))
 
     config = configparser.ConfigParser(interpolation=None, strict=False)
     config.optionxform = str
@@ -74,6 +79,10 @@ def main():
     if accent == OWN_ACCENTS[look["mode"]]:
         accent = ""
     run("kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", "AccentColor", *([accent] if accent else ["--delete"]))
+    if args.mode or args.accent or args.picture:
+        # The old colors fade into the new ones, everywhere at the same time. Refused without a graphics card: no fade then.
+        subprocess.run(["busctl", "--user", "call", "org.kde.KWin", "/org/kde/KWin/BlendChanges", "org.kde.KWin.BlendChanges",
+                        "start", "i", "300"], capture_output=True)
     # Plasma does nothing when the scheme keeps its name, even if the accent changed.
     run("kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", "ColorScheme", "")
     run("plasma-apply-colorscheme", "DionysOS" + look["mode"].title())

@@ -11,12 +11,15 @@ T.Button {
     implicitWidth: label.implicitWidth + 44
     implicitHeight: 28
     hoverEnabled: true
+    scale: down ? 0.95 : 1
+    Behavior on scale { Brief {} }
     Keys.onReturnPressed: click()
     Keys.onEnterPressed: click()
 
     background: Rectangle {
         radius: 6
         color: button.hovered ? Theme.raised : Theme.field
+        Behavior on color { ColorAnimation { duration: Theme.brief } }
         border { width: button.visualFocus ? 2 : 1; color: button.visualFocus ? Theme.accent : Theme.edge }
     }
     contentItem: Item {

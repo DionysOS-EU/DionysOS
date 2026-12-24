@@ -16,6 +16,7 @@ ApplicationWindow {
     // Holds the password: a folder that only this account can open.
     readonly property url answersFile: StandardPaths.writableLocation(StandardPaths.RuntimeLocation) + "/dionysos-answers.json"
     property int step: 0
+    property int stepBefore: 0
     property bool online: false
     property var disks: null
     property var chosen: null
@@ -35,6 +36,12 @@ ApplicationWindow {
     color: Theme.ground
     font.family: Theme.font
     visible: true
+
+    onStepChanged: {
+        arrive.play(step > stepBefore ? 1 : -1);
+        stepBefore = step;
+    }
+    Arrive { id: arrive; pages: [heading, page] }
 
     function gigabytes(size) {
         return Math.round(size / 1e9) + (t === Texts.fr ? " Go" : " GB");
@@ -181,6 +188,7 @@ ApplicationWindow {
             spacing: 20
 
             Label {
+                id: heading
                 Layout.fillWidth: true
                 text: [window.t.language, window.t.network, window.t.account, window.t.look, window.t.apps, window.t.disk, window.t.confirm,
                        window.progress === "done" ? window.t.done
@@ -193,6 +201,7 @@ ApplicationWindow {
             }
 
             StackLayout {
+                id: page
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 currentIndex: window.step
@@ -254,12 +263,12 @@ ApplicationWindow {
                     Item { Layout.fillHeight: true }
                 }
 
-                Looks { id: looks }
+                Looks { id: looks; language: window.language[1] }
 
                 ColumnLayout {
                     spacing: 14
                     Paragraph { text: window.t.appsText }
-                    Apps { id: apps; Layout.fillWidth: true; Layout.fillHeight: true }
+                    Apps { id: apps; language: window.language[1]; Layout.fillWidth: true; Layout.fillHeight: true }
                 }
 
                 ColumnLayout {
@@ -324,6 +333,7 @@ ApplicationWindow {
                             : window.progress === "failed" ? window.t.failedText : window.t.workingText
                     }
                     Paragraph { text: window.t.progress[window.progress] ?? "" }
+                    Waiting { visible: window.step === 7 && window.progress !== "done" && window.progress !== "failed" }
                     Note { visible: window.reason !== ""; text: window.t.detail + window.reason }
                     Item { Layout.fillHeight: true }
                 }
