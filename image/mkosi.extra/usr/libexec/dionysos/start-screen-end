@@ -1,5 +1,5 @@
 #!/bin/sh
-# Without a login screen after 20 s, Plymouth ends anyway: the messages behind it may help.
+# Without a login screen after 20 s, Plymouth ends anyway.
 for _ in $(seq 200); do
     ! pgrep -x kwin_wayland >/dev/null || break
     sleep 0.1

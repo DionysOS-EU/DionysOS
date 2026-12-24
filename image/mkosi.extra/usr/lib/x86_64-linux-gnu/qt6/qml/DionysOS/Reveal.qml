@@ -12,6 +12,8 @@ Item {
     // What the strokes cover: the same picture at night, or nothing to let the previous one show.
     property bool overNight: true
     readonly property bool plain: !Theme.painted || GraphicsInfo.api === GraphicsInfo.Software
+    // Our own pictures have a small copy: it is there at once, while the large one takes 0.2 s or more to open.
+    readonly property string early: /^file:\/\/\/usr\/share\/dionysos\/pictures\/[a-z-]+\.jpg$/.test(nightSource) ? nightSource.replace(".jpg", "-small.jpg") : ""
     readonly property bool nightReady: !night.active || night.item.ready
     readonly property bool ready: day.status === Image.Ready && nightReady
 
@@ -31,8 +33,14 @@ Item {
         anchors.fill: parent
         active: reveal.overNight && reveal.light < 1
         sourceComponent: Item {
-            readonly property bool ready: dim.status === Image.Ready
-            Picture { id: dim; source: reveal.nightSource }
+            readonly property bool ready: small.status === Image.Ready || dim.status === Image.Ready
+            Image { id: small; anchors.fill: parent; fillMode: Image.PreserveAspectCrop; source: reveal.early }
+            Picture {
+                id: dim
+                source: reveal.nightSource
+                opacity: status === Image.Ready ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: Theme.usual } }
+            }
             Rectangle { anchors.fill: parent; color: Theme.black; opacity: 0.55 }
         }
     }

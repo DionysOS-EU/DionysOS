@@ -3,6 +3,7 @@ enable dionysos-app-catalog.service
 enable dionysos-app-update.timer
 enable dionysos-boot-check.service
 enable dionysos-find-repair.service
+enable dionysos-keep-night.path
 enable dionysos-live.service
 enable dionysos-start-screen-end.service
 enable nftables.service

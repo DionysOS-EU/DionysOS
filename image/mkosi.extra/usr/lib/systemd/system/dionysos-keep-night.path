@@ -1,0 +1,8 @@
+[Unit]
+Description=Wait for the picture of the login screen
+
+[Path]
+PathChanged=/run/dionysos-night/night.ppm
+
+[Install]
+WantedBy=graphical.target

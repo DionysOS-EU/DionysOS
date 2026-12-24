@@ -15,8 +15,6 @@ Rectangle {
     Dawn {
         id: night
         anchors.fill: parent
-        opacity: ready ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
     }
     Waiting {
         anchors.horizontalCenter: parent.horizontalCenter
