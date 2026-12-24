@@ -52,7 +52,7 @@ What is done, approved, and next is in [STATUS.md](STATUS.md).
 - [x] Start, login, loading, lock, and power screens. Waiting time is covered by a painting that paints itself.
 - [x] Taskbar and Start menu.
 - [x] A default theme, light and dark, and 32 countries, each with a picture and its colors. Dark or light, own picture, colors from the picture or fixed. Chosen in the installer, changed in "Appearance".
-- [x] Icons of our apps and folders, blue or orange like the logo, in a few brush strokes, readable at 16 px.
+- [x] Icons of our apps and folders, in the blue of the logo, in a few brush strokes, readable at 16 px.
 - [x] Windows: title bars with the buttons of Windows, opening, closing, and minimizing. Snapping still has to be looked at.
 - [x] Files: "This PC" with the folders and the disk.
 - [ ] `[A]` Files: copying, deleting, USB sticks, Windows disks.

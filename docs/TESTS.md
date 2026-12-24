@@ -4,7 +4,7 @@ What was really checked, and how. Everything here was run in a QEMU/KVM virtual 
 
 ## Today
 
-The [report of version 78](reports/78.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
+The [report of version 79](reports/79.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
 
 | Part | Result | Checked on version |
 | --- | --- | --- |
