@@ -11,7 +11,8 @@ import org.kde.plasma.plasmoid
 WallpaperItem {
     id: root
 
-    readonly property string light: root.configuration.Picture || Theme.original
+    readonly property string chosen: root.configuration.Picture
+    readonly property string light: chosen && chosen !== Theme.lost ? chosen : Theme.original
     readonly property string dark: root.configuration.PictureDark || (light === Theme.original ? Theme.originalDark : "")
     readonly property string wanted: Theme.dark && dark || light
     property bool ready: false
@@ -30,7 +31,7 @@ WallpaperItem {
     P5Support.DataSource { id: shell; engine: "executable"; onNewData: source => disconnectSource(source) }
 
     onWantedChanged: {
-        if (!ready || !Theme.moves) {
+        if (!ready || !Theme.moves || dawn.picture === Theme.lost) {
             dawn.picture = wanted;
         } else if (wanted !== dawn.picture) {
             next.active = true;

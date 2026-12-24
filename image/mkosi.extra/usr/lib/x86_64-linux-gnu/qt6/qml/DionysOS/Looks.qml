@@ -82,7 +82,8 @@ Flickable {
         file.send();
         const saved = {};
         for (const key in look) {
-            saved[key] = Theme.choice.value(key, look[key]);
+            // A comma, in the name of a photo, makes a list of it.
+            saved[key] = String(Theme.choice.value(key, look[key]));
         }
         look = saved;
     }

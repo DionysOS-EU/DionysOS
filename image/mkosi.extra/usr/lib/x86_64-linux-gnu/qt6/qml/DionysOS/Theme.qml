@@ -18,6 +18,8 @@ QtObject {
     readonly property string originalDark: pictures + "pictures/dusk.jpg"
     property string picture: original
     property string pictureDark: originalDark
+    // A personal photo that does not open: deleted, moved, or on a stick that is not plugged in. The default picture replaces it.
+    property string lost
     // What the desktop shows now.
     property string shown: picture
     // The sky of the dawn is nearly white: the names on the desktop are dark there.
@@ -69,6 +71,9 @@ QtObject {
         choice.sync();
         painted = choice.value("paint", "on") === "on";
         picture = known(choice.value("picture", "")) || original;
+        if (picture === lost) {
+            picture = original;
+        }
         pictureDark = known(choice.value("pictureDark", "")) || (picture === original ? originalDark : "");
         shown = choice.value("mode", "light") === "dark" && pictureDark || picture;
         const color = String(choice.value("nightAccent", ""));
@@ -78,6 +83,7 @@ QtObject {
     // dionysos-theme writes the choice first, then changes the colors.
     onGroundChanged: read()
     onAccentChanged: if (follows) { read(); }
+    onLostChanged: read()
     onPersonChanged: Qt.callLater(read) // once the settings point to the other file
     Component.onCompleted: read()
 }
