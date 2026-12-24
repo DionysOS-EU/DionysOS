@@ -14,6 +14,8 @@ tools/vm.py act key:meta_l wait:1 type:notes shot:/tmp/menu.png   # mouse and ke
 tools/vm.py stop
 ```
 
+Movements need the graphics card of the host: `tools/vm.py start --gpu`, then `tools/vm.py film /tmp/menu.mp4 key:meta_l wait:1` records them. Look at the frames, for example with `ffmpeg -vf fps=30,tile=6x5`.
+
 `act` takes, in order, `click:X,Y`, `right:`, `double:`, `move:`, `drag:X,Y,X,Y`, `type:TEXT`, `key:ctrl-c`, `wait:SECONDS`, and `shot:FILE`.
 
 A second VM runs beside the first one with its own `DIONYSOS_VM_DIR` and `DIONYSOS_VM_PORT`.
