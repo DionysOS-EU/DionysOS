@@ -1,0 +1,40 @@
+#!/usr/bin/python3
+"""Give the picture of the login screen to the kernel.
+
+SDDM closes the login screen before the session draws. In between, the kernel shows its own screen, which is black.
+No text console writes over it: see fbcon in image/mkosi.conf.
+"""
+import os
+import re
+from pathlib import Path
+
+PICTURE = "/run/dionysos-night/night.ppm"
+SCREEN = Path("/sys/class/graphics/fb0")
+
+
+def pixels(picture, width, height, stride):
+    """A PPM picture of exactly this size, as the screen wants it: blue, green, red, and an empty byte."""
+    head = re.match(rb"P6\s(\d+)\s(\d+)\s255\s", picture)
+    if not head or (int(head[1]), int(head[2])) != (width, height) or len(picture) != head.end() + width * height * 3:
+        return None
+    colors = memoryview(picture)[head.end():]
+    out = bytearray(width * height * 4)
+    out[0::4], out[1::4], out[2::4] = colors[2::3], colors[1::3], colors[0::3]
+    if stride == width * 4:
+        return bytes(out)
+    return b"".join(out[row:row + width * 4].ljust(stride, b"\0") for row in range(0, len(out), width * 4))
+
+
+def main():
+    if not SCREEN.exists() or (SCREEN / "bits_per_pixel").read_text().strip() != "32":
+        return
+    width, height = map(int, (SCREEN / "virtual_size").read_text().split(","))
+    # The login screen, which is not root, wrote this file.
+    with open(os.open(PICTURE, os.O_RDONLY | os.O_NOFOLLOW), "rb") as file:
+        screen = pixels(file.read(width * height * 3 + 100), width, height, int((SCREEN / "stride").read_text()))
+    if screen:
+        Path("/dev/fb0").write_bytes(screen)
+
+
+if __name__ == "__main__":
+    main()

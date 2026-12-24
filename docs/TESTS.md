@@ -4,13 +4,16 @@ What was really checked, and how. Everything here was run in a QEMU/KVM virtual 
 
 ## Today
 
-The [report of version 79](reports/79.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
+The [report of version 82](reports/82.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
 
 | Part | Result | Checked on version |
 | --- | --- | --- |
 | Start to the login screen | 5.7 to 9 s, no failed service. The logo from the first second, then a line that paints itself; no text of ours | 51, 71 |
-| First login of a new account | About 4.5 s from the password to the desktop, covered by the painting. 1.2 to 2 s of black before it | 51 |
+| First login of a new account | About 4.5 s from the password to the desktop, covered by the painting | 51 |
 | Following logins | 2.6 s | 51 |
+| Black screens, filmed at 30 frames per second, with the graphics card of the host | When Linux starts: one frame, against 0.8 s on version 79. Before the login screen: 0.3 to 0.4 s, against 0.5 s. After the password: 0.2 to 0.4 s over 5 logins, against 0.7 s, and 1.4 s for the first one | 81, 82 |
+| Text at power off | None on one power off, looked at frame by frame. Before, one line of system text for an instant | 81 |
+| Ctrl+Alt+F1 to F12 | Nothing happens. On version 81 the picture of the desktop stayed, and the PC looked frozen | 82 |
 | Login screen | Takes the picture and color of each account, and changes when another one is chosen | 52 and working files |
 | Painted and simple desktop, dark and light, colors from the picture or fixed | Pass. Two problems fixed: a color stayed after changing the picture, and the last of several quick choices was lost | 53, 54 |
 | Installation from the USB stick on an empty disk, with the mouse | Pass, in less than 35 s. The look chosen in the installer is the one of the new account. The file that holds the password is deleted | 72, 77 |
@@ -42,8 +45,9 @@ The [report of version 79](reports/79.md) is written by `tools/report.py`. This 
 
 ## Known problems
 
-- The screen is black for 0.8 s when Linux takes over from the start file, 1.2 s before the login screen, 0.5 to 2 s after the password, and 0.3 s when the session is locked.
-- One line of system text for an instant at power off.
+- The screen is black for 0.3 to 0.4 s before the login screen, 0.2 to 0.4 s after the password, and 0.3 s when the session is locked.
+- At the first logout after a change of picture, the previous one shows for less than a second.
+- A personal photo used as the wallpaper, then deleted, leaves a black desktop.
 - Once, on version 78, the PC did not power off within 45 s after the session had closed. The 14 next attempts took 2.2 s. Cause unknown.
 - Without a graphics card, windows and menus appear without movement: KWin turns it off.
 - Files, Settings, and the Store still look like KDE.

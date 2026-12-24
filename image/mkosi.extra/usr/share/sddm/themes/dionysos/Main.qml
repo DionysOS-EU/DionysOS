@@ -30,8 +30,18 @@ Rectangle {
     }
 
     Dawn {
+        id: dawn
         anchors.fill: parent
-        NumberAnimation on opacity { from: 0; to: 1; duration: 500; easing.type: Easing.OutCubic }
+        opacity: nightReady ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+        // Another person can have another picture.
+        onReadyChanged: if (ready && primaryScreen) keep.restart()
+    }
+    // The kernel shows this picture between this screen and the session: see /usr/libexec/dionysos/keep-night.
+    Timer {
+        id: keep
+        interval: 500
+        onTriggered: dawn.grabToImage(shot => shot.saveToFile("/run/dionysos-night/night.ppm"))
     }
 
     SignIn {

@@ -1,0 +1,5 @@
+[Layout]
+# Ctrl+Alt+F1 to F12 would leave the desktop for a text screen, which DionysOS does not show: the PC would look frozen.
+Options=srvrkeys:none
+# Without this, the options are ignored.
+ResetOldOptions=true

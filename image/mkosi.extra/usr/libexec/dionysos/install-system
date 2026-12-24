@@ -210,7 +210,8 @@ def configure(answers):
     (etc / "locale.conf").write_text(f"LANG={answers['locale']}\n")
     (etc / "localtime").unlink(missing_ok=True)
     (etc / "localtime").symlink_to(f"../usr/share/zoneinfo/{answers['timezone']}")
-    (etc / "default/keyboard").write_text(f'XKBMODEL="pc105"\nXKBLAYOUT="{answers["keyboard"]}"\n')
+    # The login screen reads this one. The option: see /usr/share/dionysos/xdg/kxkbrc.
+    (etc / "default/keyboard").write_text(f'XKBMODEL="pc105"\nXKBLAYOUT="{answers["keyboard"]}"\nXKBOPTIONS="srvrkeys:none"\n')
     (etc / "xdg/kxkbrc").write_text(f"[Layout]\nLayoutList={answers['keyboard']}\nUse=true\n")
     run("useradd", "--root", TARGET, "--create-home", "--shell", "/bin/bash", "--groups", "sudo",
         "--comment", answers["name"], user)

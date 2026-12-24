@@ -1,0 +1,6 @@
+[Unit]
+Description=Show the picture of the login screen until the session draws
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/dionysos/keep-night
