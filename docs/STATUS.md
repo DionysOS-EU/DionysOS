@@ -1,10 +1,10 @@
 # Status
 
-Version 72, 23 December 2026. What is done, who checked it, and what is left.
+Version 78, 24 December 2026. What is done, who checked it, and what is left.
 
 | Word | Meaning |
 | --- | --- |
-| **Tested** | An AI agent did it in a virtual machine, with a simulated mouse and keyboard, and looked at the screenshots. The number is the version. Details in [TESTS.md](TESTS.md) and in the [report of version 72](reports/72.md) |
+| **Tested** | An AI agent did it in a virtual machine, with a simulated mouse and keyboard, and looked at the screenshots. The number is the version. Details in [TESTS.md](TESTS.md) and in the [report of version 78](reports/78.md) |
 | **Approved** | Bastien, the maintainer, saw the result and accepted it |
 | **Tried** | Bastien used it himself, in a virtual machine |
 
@@ -15,11 +15,12 @@ Version 72, 23 December 2026. What is done, who checked it, and what is left.
 | Part | Tested | Approved | Tried |
 | --- | --- | --- | --- |
 | Start screen: the logo, then a line that paints itself | 72 | Yes | 71 |
-| Login screen and desktop, light and dark | 72 | Yes | 71 |
+| Login screen and desktop, light and dark | 78 | Yes | 71 |
 | Default wallpaper, by day and by night | 72 | Yes | 71 |
 | Icons of the apps, in blue and orange | 72 | Yes, all of them | 71 |
-| Taskbar, Start menu, search, quick settings | 53 | Yes | 71 |
-| Installation from a USB stick on an empty disk | 72 | Yes, on pictures. The logo at the left was corrected afterwards, at his request | No |
+| Taskbar, Start menu, search, quick settings | 78 | Yes | 71 |
+| Movement everywhere, and one switch to turn it off | 78 | No | No |
+| Installation from a USB stick on an empty disk | 77 | Yes, on pictures. The logo at the left was corrected afterwards, at his request | No |
 | Choice of apps, with a European equivalent beside | 72 | Asked for, not reviewed line by line | No |
 | Installation beside Windows, on an imitation of its disk | 34 | No | No |
 | One theme for each of 32 countries | 72 | For now. The pictures will change | No |
@@ -28,7 +29,7 @@ Version 72, 23 December 2026. What is done, who checked it, and what is left.
 | Repair, to go back by choice | 6 | No | No |
 | Security (Athena), Assistant (Pythia), and Argo for Windows | First versions | No | No |
 
-The report of version 72 has 22 checks passed out of 23. The one that fails: the system does not verify its own content at each read.
+The report of version 78 has 22 checks passed out of 23. The one that fails: the system does not verify its own content at each read.
 
 ## Decided by the maintainer
 
@@ -42,7 +43,6 @@ The report of version 72 has 22 checks passed out of 23. The one that fails: the
 
 ## Known problems
 
-- When another language is chosen in the installer, the page of apps keeps the language of the USB stick.
 - The screen is black for 0.8 s when Linux starts, 1.2 s before the login screen, and 0.5 to 2 s after the password.
 - On a PC with several accounts, one account can disturb the look of another on the login screen, and go back to the previous version without an administrator.
 - Files, Settings, and the Store still look like KDE.
