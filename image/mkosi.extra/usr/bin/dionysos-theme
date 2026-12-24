@@ -60,8 +60,8 @@ def main():
     look = {**before, **{key: value for key, value in (("mode", args.mode), ("accent", args.accent), ("id", args.picture),
                                                        ("menu", args.menu), ("paint", args.paint)) if value}}
     known = pictures().get(look["id"], {"file": look["id"]})
-    picture, night = ("file://" + str(SHARE / "pictures" / name) if name else "" for name in
-                      (known.get("file"), known.get("dark")))
+    # A personal photo is a full path, which replaces the folder. Its name can hold signs such as # or %.
+    picture, night = ((SHARE / "pictures" / name).as_uri() if name else "" for name in (known.get("file"), known.get("dark")))
     accent = look["accent"] if look["accent"] != "picture" else known.get(look["mode"] + "Accent", "")
 
     look |= {"picture": picture, "pictureDark": night, "shownAccent": accent,

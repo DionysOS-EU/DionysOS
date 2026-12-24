@@ -18,7 +18,10 @@ Item {
     readonly property bool ready: day.status === Image.Ready && nightReady
 
     component Picture: Image {
+        required property string file
         anchors.fill: parent
+        source: file
+        onStatusChanged: if (status === Image.Error) { Theme.lost = file; }
         // Reloaded at the right size when the screen changes.
         sourceSize: Qt.size(reveal.width * Screen.devicePixelRatio, reveal.height * Screen.devicePixelRatio)
         fillMode: Image.PreserveAspectCrop
@@ -37,7 +40,7 @@ Item {
             Image { id: small; anchors.fill: parent; fillMode: Image.PreserveAspectCrop; source: reveal.early }
             Picture {
                 id: dim
-                source: reveal.nightSource
+                file: reveal.nightSource
                 opacity: status === Image.Ready ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: Theme.usual } }
             }
@@ -46,7 +49,7 @@ Item {
     }
     Picture {
         id: day
-        source: reveal.source
+        file: reveal.source
         visible: reveal.plain || reveal.light === 1
         opacity: reveal.light
     }
