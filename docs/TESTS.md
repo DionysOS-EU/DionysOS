@@ -4,7 +4,7 @@ What was really checked, and how. Everything here was run in a QEMU/KVM virtual 
 
 ## Today
 
-The [report of version 82](reports/82.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
+The [report of version 84](reports/84.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
 
 | Part | Result | Checked on version |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The [report of version 82](reports/82.md) is written by `tools/report.py`. This 
 | Ctrl+Alt+F1 to F12 | Nothing happens. On version 81 the picture of the desktop stayed, and the PC looked frozen | 82 |
 | Login screen | Takes the picture and color of each account, and changes when another one is chosen | 52 and working files |
 | Painted and simple desktop, dark and light, colors from the picture or fixed | Pass. Two problems fixed: a color stayed after changing the picture, and the last of several quick choices was lost | 53, 54 |
+| Personal photo as the wallpaper, chosen with the mouse, with an apostrophe, a comma, `#`, and `%` in its name | Pass. Deleted or moved, the default picture replaces it on the desktop, the lock screen, and the loading screen; back in its place, it returns at the next login. Before, the desktop was black in both cases | 84, lock screen on working files |
 | Installation from the USB stick on an empty disk, with the mouse | Pass, in less than 35 s. The look chosen in the installer is the one of the new account. The file that holds the password is deleted | 72, 77 |
 | Installation in another language than the one of the USB stick | Pass, every page and the new account in English | 75 |
 | First name that is also an account of the system, such as Bin | Pass. On version 75 the installation stopped after the disk was erased | 77 |
@@ -47,7 +48,7 @@ The [report of version 82](reports/82.md) is written by `tools/report.py`. This 
 
 - The screen is black for 0.3 to 0.4 s before the login screen, 0.2 to 0.4 s after the password, and 0.3 s when the session is locked.
 - At the first logout after a change of picture, the previous one shows for less than a second.
-- A personal photo used as the wallpaper, then deleted, leaves a black desktop.
+- The window to choose a personal photo is the plain one of Qt: titled "Qml Runtime", and the chosen line is hard to read.
 - Once, on version 78, the PC did not power off within 45 s after the session had closed. The 14 next attempts took 2.2 s. Cause unknown.
 - Without a graphics card, windows and menus appear without movement: KWin turns it off.
 - Files, Settings, and the Store still look like KDE.

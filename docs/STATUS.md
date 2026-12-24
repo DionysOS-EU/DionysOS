@@ -1,10 +1,10 @@
 # Status
 
-Version 82, 24 December 2026. What is done, who checked it, and what is left.
+Version 84, 24 December 2026. What is done, who checked it, and what is left.
 
 | Word | Meaning |
 | --- | --- |
-| **Tested** | An AI agent did it in a virtual machine, with a simulated mouse and keyboard, and looked at the screenshots. The number is the version. Details in [TESTS.md](TESTS.md) and in the [report of version 82](reports/82.md) |
+| **Tested** | An AI agent did it in a virtual machine, with a simulated mouse and keyboard, and looked at the screenshots. The number is the version. Details in [TESTS.md](TESTS.md) and in the [report of version 84](reports/84.md) |
 | **Approved** | Bastien, the maintainer, saw the result and accepted it |
 | **Tried** | Bastien used it himself, in a virtual machine |
 
@@ -29,7 +29,7 @@ Version 82, 24 December 2026. What is done, who checked it, and what is left.
 | Repair, to go back by choice | 6 | No | No |
 | Security (Athena), Assistant (Pythia), and Argo for Windows | First versions | No | No |
 
-The report of version 82 has 22 checks passed out of 23. The one that fails: the system does not verify its own content at each read.
+The report of version 84 has 22 checks passed out of 23. The one that fails: the system does not verify its own content at each read.
 
 ## Decided by the maintainer
 
@@ -44,7 +44,7 @@ The report of version 82 has 22 checks passed out of 23. The one that fails: the
 ## Known problems
 
 - The screen is black for 0.3 to 0.4 s before the login screen, and 0.2 to 0.4 s after the password.
-- A personal photo used as the wallpaper, then deleted, leaves a black desktop.
+- The window to choose a personal photo is the plain one of Qt: titled "Qml Runtime", and the chosen line is hard to read.
 - On a PC with several accounts, one account can disturb the look of another on the login screen, and go back to the previous version without an administrator.
 - Files, Settings, and the Store still look like KDE.
 
