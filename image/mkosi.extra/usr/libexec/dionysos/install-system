@@ -198,17 +198,24 @@ def copy_look(user):
         os.chown(public / user, owner.st_uid, owner.st_gid)
 
 
+def free_name(user, etc):
+    """A first name can also be an account of the system: Bin, Man, Irc."""
+    taken = {line.split(":")[0] for file in ("passwd", "group") for line in (etc / file).read_text().splitlines()}
+    return f"{user}-2" if user in taken else user
+
+
 def configure(answers):
     etc = TARGET / "etc"
+    user = free_name(answers["user"], etc)
     (etc / "locale.conf").write_text(f"LANG={answers['locale']}\n")
     (etc / "localtime").unlink(missing_ok=True)
     (etc / "localtime").symlink_to(f"../usr/share/zoneinfo/{answers['timezone']}")
     (etc / "default/keyboard").write_text(f'XKBMODEL="pc105"\nXKBLAYOUT="{answers["keyboard"]}"\n')
     (etc / "xdg/kxkbrc").write_text(f"[Layout]\nLayoutList={answers['keyboard']}\nUse=true\n")
     run("useradd", "--root", TARGET, "--create-home", "--shell", "/bin/bash", "--groups", "sudo",
-        "--comment", answers["name"], answers["user"])
-    run("chroot", TARGET, "chpasswd", input=f"{answers['user']}:{answers['password']}\n")
-    copy_look(answers["user"])
+        "--comment", answers["name"], user)
+    run("chroot", TARGET, "chpasswd", input=f"{user}:{answers['password']}\n")
+    copy_look(user)
     networks = Path("/etc/NetworkManager/system-connections")
     if networks.is_dir():
         shutil.copytree(networks, etc / "NetworkManager/system-connections", dirs_exist_ok=True)

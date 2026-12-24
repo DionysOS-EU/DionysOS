@@ -33,7 +33,7 @@ Item {
         width: logo.width * (side.step + 1) / side.count
         height: stroke.height
         clip: true
-        Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.InOutQuad } }
+        Behavior on width { NumberAnimation { duration: Theme.moves ? 400 : 0; easing.type: Easing.InOutQuad } }
         Image {
             id: stroke
             width: logo.width

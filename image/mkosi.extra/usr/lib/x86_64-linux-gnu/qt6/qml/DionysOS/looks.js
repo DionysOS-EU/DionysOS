@@ -1,7 +1,7 @@
 .pragma library
 
 const en = {
-    title: "Appearance", left: "Menu on the left", paint: "Painted touch", dark: "Dark", light: "Light",
+    title: "Appearance", left: "Menu on the left", paint: "Painted touch", motion: "Animations", dark: "Dark", light: "Light",
     fromPicture: "Automatic", picture: "Theme", size: "Size of text and icons", mine: "My photo",
     countries: {
         at: "Austria", be: "Belgium", bg: "Bulgaria", hr: "Croatia", cy: "Cyprus", cz: "Czechia", dk: "Denmark", ee:
@@ -13,7 +13,7 @@ const en = {
 };
 
 const fr = {
-    title: "Apparence", left: "Menu à gauche", paint: "Touche peinte", dark: "Sombre", light: "Clair",
+    title: "Apparence", left: "Menu à gauche", paint: "Touche peinte", motion: "Animations", dark: "Sombre", light: "Clair",
     fromPicture: "Automatique", picture: "Thème", size: "Taille du texte et des icônes", mine: "Ma photo",
     countries: {
         at: "Autriche", be: "Belgique", bg: "Bulgarie", hr: "Croatie", cy: "Chypre", cz: "Tchéquie", dk: "Danemark",

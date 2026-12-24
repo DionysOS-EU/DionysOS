@@ -81,6 +81,8 @@ Item {
     Dawn {
         id: dawn
         anchors.fill: parent
+        opacity: nightReady ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Theme.usual } }
         onFinished: Qt.quit()
     }
 
@@ -94,7 +96,8 @@ Item {
         message: root.notification || (capsLock.locked ? i18nd(root.domain, "Caps Lock is on") : "")
         // Does nothing when the password is already asked for.
         onPasswordChanged: authenticator.startAuthenticating()
-        onAccepted: authenticator.respond(password)
+        // Many people press Enter to wake the screen: that is not a wrong password.
+        onAccepted: if (password) authenticator.respond(password)
     }
 
     Row {

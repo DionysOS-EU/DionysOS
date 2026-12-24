@@ -31,6 +31,8 @@ Item {
         width: tile.row ? 30 : 40
         height: width
         source: tile.model.decoration
+        scale: area.pressedButtons & Qt.LeftButton ? 0.84 : 1
+        Behavior on scale { Brief { easing.type: Easing.OutBack } }
     }
     Column {
         x: tile.row ? 70 : 2
@@ -57,6 +59,7 @@ Item {
         }
     }
     MouseArea {
+        id: area
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton

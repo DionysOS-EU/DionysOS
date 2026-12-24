@@ -15,6 +15,8 @@ T.AbstractButton {
 
     implicitHeight: 48
     hoverEnabled: true
+    scale: down ? 0.95 : 1
+    Behavior on scale { Brief {} }
     Accessible.role: Accessible.CheckBox
     Accessible.name: text
     Accessible.checked: on
@@ -26,7 +28,7 @@ T.AbstractButton {
         radius: 7
         color: tile.on ? Theme.mix(Theme.field, Theme.accent, tile.hovered ? 0.3 : 0.22) : tile.hovered ? Theme.raised : Theme.field
         border { width: tile.visualFocus ? 2 : 1; color: tile.visualFocus || tile.on ? Theme.accent : Theme.edge }
-        Behavior on color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: Theme.brief } }
     }
     contentItem: Item {
         Kirigami.Icon {
@@ -36,6 +38,7 @@ T.AbstractButton {
             source: tile.symbol
             isMask: true
             color: tile.on ? Theme.accent : Theme.dim
+            Behavior on color { ColorAnimation { duration: Theme.brief } }
         }
         Rectangle { visible: tile.more; x: parent.width - 29; y: 10; width: 1; height: parent.height - 20; color: Theme.edge }
         Item {

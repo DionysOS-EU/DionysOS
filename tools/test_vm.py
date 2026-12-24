@@ -26,7 +26,7 @@ class RealDisksStayOutOfReach(unittest.TestCase):
         self.folder = Path(temporary.name)
         for name in ("BASE", "DISK", "VARS"):
             self.enterContext(mock.patch.object(vm, name, self.folder / f"{name}.qcow2"))
-        self.enterContext(mock.patch.multiple(vm, CACHE=self.folder, PID=self.folder / "pid", BUILD=self.folder / "build"))
+        self.enterContext(mock.patch.multiple(vm, CACHE=self.folder, PID=self.folder / "pid", SCREEN=self.folder / "screen.sock", BUILD=self.folder / "build"))
 
     def popen(self, command, **options):
         self.assertFalse(command[0].startswith("qemu-system"), "The VM was started")

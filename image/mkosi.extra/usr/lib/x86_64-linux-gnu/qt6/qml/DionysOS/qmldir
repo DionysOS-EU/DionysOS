@@ -1,6 +1,8 @@
 module DionysOS
 singleton Theme 1.0 Theme.qml
 Apps 1.0 Apps.qml
+Arrive 1.0 Arrive.qml
+Brief 1.0 Brief.qml
 Button 1.0 Button.qml
 Catalog 1.0 catalog.js
 CheckBox 1.0 CheckBox.qml
@@ -18,3 +20,4 @@ SignIn 1.0 SignIn.qml
 Steps 1.0 Steps.qml
 Symbol 1.0 Symbol.qml
 TextField 1.0 TextField.qml
+Waiting 1.0 Waiting.qml

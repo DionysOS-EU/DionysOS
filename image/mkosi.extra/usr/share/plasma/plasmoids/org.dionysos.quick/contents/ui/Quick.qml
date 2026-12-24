@@ -13,8 +13,15 @@ FocusScope {
 
     signal done()
 
+    onPageChanged: {
+        arrive.pages = [page ? list : main];
+        arrive.play(page ? 1 : -1);
+    }
+    Arrive { id: arrive; pages: [main] }
+
     function open() {
         page = "";
+        arrive.complete();
         forceActiveFocus();
     }
     function settings(module) {
@@ -41,7 +48,7 @@ FocusScope {
         Accessible.onPressAction: picked()
         Keys.onReturnPressed: picked()
         Keys.onSpacePressed: picked()
-        Rectangle { anchors.fill: parent; radius: 7; color: line.on ? Theme.accent : Theme.text; opacity: line.on ? 0.16 : over.hovered || line.activeFocus ? 0.08 : 0 }
+        Rectangle { anchors.fill: parent; radius: 7; color: line.on ? Theme.accent : Theme.text; opacity: line.on ? 0.16 : over.hovered || line.activeFocus ? 0.08 : 0; Behavior on opacity { Brief {} } }
         Kirigami.Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; width: 20; height: 20; source: line.symbol; isMask: true; color: line.on ? Theme.accent : Theme.text }
         Text {
             x: 44
@@ -186,6 +193,9 @@ FocusScope {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             spacing: 2
+            populate: Transition { Brief { property: "opacity"; from: 0; to: 1 } }
+            add: Transition { Brief { property: "opacity"; from: 0; to: 1 } }
+            displaced: Transition { NumberAnimation { property: "y"; duration: Theme.usual; easing.type: Easing.OutCubic } }
             model: ({ wifi: quick.services.networks, bluetooth: quick.services.paired, sound: quick.services.outputs })[quick.page] ?? null
             onModelChanged: asking = -1
             delegate: ({ wifi: wifi, bluetooth: bluetooth, sound: sound })[quick.page] ?? null
@@ -231,6 +241,8 @@ FocusScope {
                 visible: rows.asking === network.index && network.model.ConnectionState !== 2
                 width: parent.width
                 height: visible ? 52 : 0
+                Behavior on height { Brief {} }
+                clip: true
                 TextField {
                     id: password
                     x: 44

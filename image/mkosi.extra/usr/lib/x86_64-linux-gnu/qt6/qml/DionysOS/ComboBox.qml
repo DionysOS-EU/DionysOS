@@ -30,6 +30,8 @@ T.ComboBox {
         text: "⌄"
         color: Theme.dim
         font.pixelSize: 20
+        rotation: box.popup.visible ? 180 : 0
+        Behavior on rotation { Brief {} }
     }
     contentItem: Text {
         leftPadding: 16
@@ -61,6 +63,10 @@ T.ComboBox {
             color: Theme.ground
             border { width: 1; color: Theme.raised }
         }
-        enter: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 120 } }
+        enter: Transition {
+            Brief { property: "opacity"; from: 0; to: 1 }
+            Brief { property: "y"; from: box.height; to: box.height + 8 }
+        }
+        exit: Transition { Brief { property: "opacity"; to: 0 } }
     }
 }

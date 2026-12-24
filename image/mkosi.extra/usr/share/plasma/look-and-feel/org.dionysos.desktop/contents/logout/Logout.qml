@@ -62,7 +62,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: "#B00B0906"
-        NumberAnimation on opacity { from: 0; to: 1; duration: 160 }
+        NumberAnimation on opacity { from: 0; to: 1; duration: Theme.usual }
         TapHandler { onTapped: root.cancelRequested() }
     }
 
@@ -71,10 +71,21 @@ Item {
 
         required property int kind
         required property string symbol
+        property int place: 0
+        property real away: 1
         readonly property bool chosen: hovered || visualFocus || highlighted
 
         implicitWidth: 170
         implicitHeight: 160
+        opacity: 1 - away
+        scale: down ? 0.95 : 1
+        transform: Translate { y: 36 * choice.away }
+        Behavior on scale { Brief {} }
+        // One after the other, from left to right.
+        SequentialAnimation on away {
+            PauseAnimation { duration: Theme.moves ? 35 * choice.place : 0 }
+            NumberAnimation { to: 0; duration: Theme.usual; easing.type: Easing.OutCubic }
+        }
         visible: root.asksAll || sdtype === kind
         highlighted: !root.asksAll
         focus: visible && !root.asksAll
@@ -124,9 +135,9 @@ Item {
                 visible: root.asksAll && spdMethods.SuspendState
                 onClicked: root.suspendRequested(2)
             }
-            Choice { kind: ShutdownType.ShutdownTypeNone; symbol: "sign-out"; text: i18nd(root.domain, "&Log Out").replace("&", ""); onClicked: root.leave(kind) }
-            Choice { kind: ShutdownType.ShutdownTypeReboot; symbol: "arrow-clockwise"; text: i18nd(root.domain, "&Restart").replace("&", ""); visible: maysd && (root.asksAll || sdtype === kind); onClicked: root.leave(kind) }
-            Choice { kind: ShutdownType.ShutdownTypeHalt; symbol: "power"; text: i18nd(root.domain, "&Shut Down").replace("&", ""); visible: maysd && (root.asksAll || sdtype === kind); onClicked: root.leave(kind) }
+            Choice { place: 1; kind: ShutdownType.ShutdownTypeNone; symbol: "sign-out"; text: i18nd(root.domain, "&Log Out").replace("&", ""); onClicked: root.leave(kind) }
+            Choice { place: 2; kind: ShutdownType.ShutdownTypeReboot; symbol: "arrow-clockwise"; text: i18nd(root.domain, "&Restart").replace("&", ""); visible: maysd && (root.asksAll || sdtype === kind); onClicked: root.leave(kind) }
+            Choice { place: 3; kind: ShutdownType.ShutdownTypeHalt; symbol: "power"; text: i18nd(root.domain, "&Shut Down").replace("&", ""); visible: maysd && (root.asksAll || sdtype === kind); onClicked: root.leave(kind) }
         }
         Quiet {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -142,6 +153,6 @@ Item {
         light: 1
         visible: false
         onFinished: root.end()
-        NumberAnimation on opacity { running: dusk.visible; from: 0; to: 1; duration: 180 }
+        NumberAnimation on opacity { running: dusk.visible; from: 0; to: 1; duration: Theme.usual }
     }
 }

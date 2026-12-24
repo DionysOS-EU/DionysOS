@@ -34,6 +34,8 @@ PlasmoidItem {
             Symbol {
                 anchors.centerIn: parent
                 width: 28
+                scale: parent.pressed ? 0.8 : 1
+                Behavior on scale { Brief { easing.type: Easing.OutBack } }
                 source: "dionysos"
                 isMask: false
             }
@@ -53,7 +55,7 @@ PlasmoidItem {
                 radius: 16
                 color: parent.hovered ? Theme.raised : Theme.field
                 border { width: 1; color: Theme.edge }
-                Behavior on color { ColorAnimation { duration: 120 } }
+                Behavior on color { ColorAnimation { duration: Theme.brief } }
 
                 Symbol { x: 14; anchors.verticalCenter: parent.verticalCenter; width: 16; name: "magnifying-glass" }
                 Text {

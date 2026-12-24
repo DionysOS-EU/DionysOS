@@ -13,7 +13,7 @@ ApplicationWindow {
     color: Theme.ground
     visible: true
 
-    Behavior on color { ColorAnimation { duration: 200 } }
+    Behavior on color { ColorAnimation { duration: Theme.usual } }
 
     Looks {
         id: looks

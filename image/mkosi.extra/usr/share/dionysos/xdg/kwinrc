@@ -6,6 +6,7 @@ Rows=1
 dionysos-riseEnabled=true
 loginEnabled=false
 scaleEnabled=false
+fadingpopupsEnabled=false
 squashEnabled=false
 magiclampEnabled=true
 

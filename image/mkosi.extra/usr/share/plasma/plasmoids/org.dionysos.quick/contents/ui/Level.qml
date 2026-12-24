@@ -11,6 +11,10 @@ T.Slider {
     wheelEnabled: true
     stepSize: (to - from) / 20
 
+    // Glides after a key or the wheel, and stays under the finger during a drag.
+    property real shown: visualPosition
+    Behavior on shown { enabled: !level.pressed; Brief {} }
+
     background: Rectangle {
         x: 0
         y: (level.height - height) / 2
@@ -18,10 +22,10 @@ T.Slider {
         height: 4
         radius: 2
         color: Theme.mix(Theme.ground, Theme.text, 0.3)
-        Rectangle { width: level.visualPosition * parent.width; height: parent.height; radius: 2; color: Theme.accent }
+        Rectangle { width: level.shown * parent.width; height: parent.height; radius: 2; color: Theme.accent }
     }
     handle: Rectangle {
-        x: level.visualPosition * (level.width - width)
+        x: level.shown * (level.width - width)
         y: (level.height - height) / 2
         width: 20
         height: 20
@@ -34,7 +38,7 @@ T.Slider {
             height: width
             radius: width / 2
             color: Theme.accent
-            Behavior on width { NumberAnimation { duration: 90 } }
+            Behavior on width { Brief {} }
         }
     }
 }

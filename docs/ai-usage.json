@@ -47,12 +47,20 @@
    "surcharge": 168570.25
   }
  },
+ "f26b0555": {
+  "claude-opus-5-6": {
+   "cached": 19858966,
+   "input": 786946,
+   "output": 131878,
+   "surcharge": 786750.0
+  }
+ },
  "f2c77346": {
   "claude-opus-5-6": {
-   "cached": 3833571,
-   "input": 211741,
-   "output": 57406,
-   "surcharge": 211673.0
+   "cached": 6240379,
+   "input": 232707,
+   "output": 67034,
+   "surcharge": 232615.0
   }
  }
 }

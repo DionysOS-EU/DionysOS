@@ -4,7 +4,7 @@ What was really checked, and how. Everything here was run in a QEMU/KVM virtual 
 
 ## Today
 
-The [report of version 72](reports/72.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
+The [report of version 78](reports/78.md) is written by `tools/report.py`. This page keeps what takes longer to check: installation, updates, breakdowns. 4 processors, 6 GB of memory, no graphics card.
 
 | Part | Result | Checked on version |
 | --- | --- | --- |
@@ -13,7 +13,11 @@ The [report of version 72](reports/72.md) is written by `tools/report.py`. This 
 | Following logins | 2.6 s | 51 |
 | Login screen | Takes the picture and color of each account, and changes when another one is chosen | 52 and working files |
 | Painted and simple desktop, dark and light, colors from the picture or fixed | Pass. Two problems fixed: a color stayed after changing the picture, and the last of several quick choices was lost | 53, 54 |
-| Installation from the USB stick on an empty disk, with the mouse | Pass, under 30 s. The look chosen in the installer is the one of the new account. The file that holds the password is deleted | 72 |
+| Installation from the USB stick on an empty disk, with the mouse | Pass, in less than 35 s. The look chosen in the installer is the one of the new account. The file that holds the password is deleted | 72, 77 |
+| Installation in another language than the one of the USB stick | Pass, every page and the new account in English | 75 |
+| First name that is also an account of the system, such as Bin | Pass. On version 75 the installation stopped after the disk was erased | 77 |
+| Movement, with the graphics card of the host: login, menus, pages, windows, notifications, Files, installer, lock and power screens | Looked at frame by frame, at 30 frames per second. Turned off in the installer, it stays off in the new account | 73 to 78 |
+| Enter pressed on the lock screen before the password | Pass. On version 77 it counted as a wrong password, and the right one was refused for 3 s | 78 |
 | Installation beside a disk laid out like Windows 11 | Pass, Windows' partitions identical before and after. That disk is an imitation | 34 |
 | Taskbar, Start menu, search, pinned apps | Pass | 48, 53 |
 | Lock and power screens | Pass | 47 |
@@ -38,11 +42,11 @@ The [report of version 72](reports/72.md) is written by `tools/report.py`. This 
 
 ## Known problems
 
-- The screen is black for 0.8 s when Linux takes over from the start file, 1.2 s before the login screen, and 0.5 to 2 s after the password.
+- The screen is black for 0.8 s when Linux takes over from the start file, 1.2 s before the login screen, 0.5 to 2 s after the password, and 0.3 s when the session is locked.
 - One line of system text for an instant at power off.
-- KWin turns its movements off without a graphics card: movements of windows were only looked at in slow motion on version 36.
+- Once, on version 78, the PC did not power off within 45 s after the session had closed. The 14 next attempts took 2.2 s. Cause unknown.
+- Without a graphics card, windows and menus appear without movement: KWin turns it off.
 - Files, Settings, and the Store still look like KDE.
-- When another language is chosen in the installer, the page of apps keeps the language of the USB stick.
 
 ## Not tested
 

@@ -8,7 +8,7 @@ The logo, the app icons, and the start screen are drawn by a brush written as co
 | Model | Input tokens | Cached input | Output tokens | Price |
 | --- | ---: | ---: | ---: | ---: |
 | Claude Haiku 5.5 | 165,766 | 125,354 | 28,281 | 0.04 $ |
-| Claude Opus 5.6 | 8,164,442 | 285,151,766 | 2,276,824 | 167.24 $ |
+| Claude Opus 5.6 | 8,972,354 | 307,417,540 | 2,418,330 | 180.99 $ |
 | Claude Sonnet 5.6 | 674,539 | 7,198,749 | 91,002 | 3.32 $ |
 | Gemini Hydrogen | 49,689 | 95,111 | 6,406 | 0.13 $ |
 | Gemini Neon | 376,867 | 2,558,421 | 95,808 | 2.95 $ |

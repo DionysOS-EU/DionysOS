@@ -15,6 +15,7 @@
   vm.py act ACTION...    use the keyboard and the mouse, as a person would. Actions, in order:
                          click:X,Y  right:X,Y  double:X,Y  move:X,Y  drag:X,Y,X,Y  (pixels of the screenshot)
                          type:TEXT  key:meta_l  key:ctrl-c  wait:SECONDS  shot:FILE
+  vm.py film FILE ACTION...  record a video of these actions (start --gpu, with ffmpeg)
   vm.py serve            offer build/updates to the VM, as the update server
   vm.py stop             shut the VM down
   vm.py reset            throw away every change made since load
@@ -36,9 +37,11 @@ import sys
 import time
 from pathlib import Path
 
+import screen
+
 BUILD = Path(__file__).resolve().parent.parent / "build"
 CACHE = Path(os.environ.get("DIONYSOS_VM_DIR", Path.home() / ".cache/dionysos-vm"))
-KEY, SOCKET, PID = (CACHE / name for name in ("id_ed25519", "qmp.sock", "qemu.pid"))
+KEY, SOCKET, PID, SCREEN = (CACHE / name for name in ("id_ed25519", "qmp.sock", "qemu.pid", "screen.sock"))
 BASE, DISK, VARS = (CACHE / name for name in ("base.qcow2", "disk.qcow2", "vars.qcow2"))
 OVMF = Path(os.environ.get("OVMF_DIR", "/usr/share/edk2/ovmf"))
 SSH_PORT = int(os.environ.get("DIONYSOS_VM_PORT", 2222))
@@ -186,17 +189,15 @@ def newest_stick():
 
 
 def graphics(args):
-    """A window, or --gpu, uses the graphics card of this PC: without it, KWin turns its animations off.
-
-    Screenshots only work without it.
-    """
+    """A window, or --gpu, uses the graphics card of this PC: without it, KWin turns its animations off."""
     # SDL, not GTK: the window of GTK opens at 640x480 and gives that size to the system, which then changes size
     # several times while it starts.
     display = "sdl" if args.gui else "none"
     if args.gui or args.gpu:
         devices = subprocess.run(["qemu-system-x86_64", "-device", "help"], capture_output=True, text=True).stdout
         if "virtio-vga-gl" in devices and Path("/dev/dri/renderD128").exists():
-            return ["-device", "virtio-vga-gl", "-display", "sdl,gl=on" if args.gui else "egl-headless"]
+            return ["-device", "virtio-vga-gl", *(["-display", "sdl,gl=on"] if args.gui else
+                                                  ["-display", "egl-headless", "-vnc", f"unix:{SCREEN}"])]
         print("No graphics acceleration: animations will be off", file=sys.stderr)
     return ["-vga", "virtio", "-display", display]
 
@@ -220,6 +221,8 @@ def start(args):
     if args.usb:
         # After the disk: an empty disk starts the stick, and the restart that ends the installation starts the disk.
         command += [*drive("if=none,id=stick,format=raw,snapshot=on", newest_stick()), "-device", "usb-storage,drive=stick,removable=on,bootindex=1"]
+    # Left by a VM with the graphics card: it would hide that this one has none.
+    SCREEN.unlink(missing_ok=True)
     subprocess.Popen(command, start_new_session=True,
                      stdout=(CACHE / "qemu.log").open("w"), stderr=subprocess.STDOUT)
     for _ in range(60):
@@ -240,8 +243,19 @@ def copy(args):
     run("scp", "-r", *SSH_OPTIONS, "-P", SSH_PORT, args.source, f"test@127.0.0.1:{args.destination}")
 
 
+def capture(file):
+    if SCREEN.exists():
+        screen.shot(SCREEN, file)
+    else:
+        qmp("screendump", filename=str(Path(file).resolve()), format="png")
+
+
 def screenshot(args):
-    qmp("screendump", filename=str(Path(args.file).resolve()), format="png")
+    capture(args.file)
+
+
+def film(args):
+    screen.film(SCREEN, args.file, lambda: act(args))
 
 
 # Keys of the French keyboard of the test account, by their American names.
@@ -269,10 +283,17 @@ def write(text):
             sys.exit(f"No key for {letter!r}")
 
 
-def mouse(kind, *point):
+def screen_size():
+    if SCREEN.exists():
+        shown = screen.Screen(SCREEN)
+        return shown.width, shown.height
     size = CACHE / "size.ppm"
     qmp("screendump", filename=str(size))
-    width, height = map(int, size.open("rb").read(40).split()[1:3])
+    return map(int, size.open("rb").read(40).split()[1:3])
+
+
+def mouse(kind, *point):
+    width, height = screen_size()
 
     def move(x, y):
         qmp("input-send-event", events=[
@@ -305,7 +326,7 @@ def act(args):
         elif kind == "wait":
             time.sleep(float(value))
         elif kind == "shot":
-            qmp("screendump", filename=str(Path(value).resolve()), format="png")
+            capture(value)
         elif kind in ("click", "right", "double", "move", "drag"):
             mouse(kind, *value.split(","))
         else:
@@ -340,7 +361,7 @@ def reset(_):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     actions = parser.add_subparsers(required=True)
-    for action in (try_, load, start, ssh, copy, screenshot, act, serve, stop, reset):
+    for action in (try_, load, start, ssh, copy, screenshot, act, film, serve, stop, reset):
         command = actions.add_parser(action.__name__.strip("_"))
         command.set_defaults(action=action)
         if action is start:
@@ -353,7 +374,9 @@ def main():
         elif action is load:
             command.add_argument("--blank", action="store_true")
             command.add_argument("--image")
-        elif action is act:
+        elif action in (act, film):
+            if action is film:
+                command.add_argument("file")
             command.add_argument("actions", nargs="+")
         elif action is ssh:
             command.add_argument("command", nargs=argparse.REMAINDER)

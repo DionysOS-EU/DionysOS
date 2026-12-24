@@ -30,5 +30,6 @@ T.TextField {
         radius: 8
         color: Theme.field
         border { width: field.activeFocus ? 2 : 1; color: field.activeFocus ? Theme.accent : Theme.raised }
+        Behavior on border.color { ColorAnimation { duration: Theme.brief } }
     }
 }

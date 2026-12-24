@@ -62,7 +62,8 @@ What is done, approved, and next is in [STATUS.md](STATUS.md).
 - [ ] `[A]` Our own Settings app, with the words of Windows users.
 - [ ] `[A]` Store: what each app is for in one sentence, where it comes from, and the two gauges below.
 - [ ] `[A]` Guided tour of the desktop, in one minute, that can be skipped.
-- [ ] `[A]` Movement measured with a graphics card, on a slow PC and on a recent one. Effects get lighter by themselves. "Reduce animations" in Settings.
+- [x] Movement everywhere: windows, menus, pages, notifications, buttons, wallpaper. One switch, "Animations", turns it off.
+- [ ] `[A]` Movement measured on a slow PC and on a recent one. Effects get lighter by themselves.
 - [ ] `[A]` Second screen, upright screen, 125 % and 150 % sizes, 4K at the right size from the first start.
 - [ ] `[A]` Cursor and sounds.
 

@@ -15,8 +15,8 @@ Item {
         height: parent.height
         clip: true
         opacity: dab.on ? 1 : 0
-        Behavior on width { enabled: dab.on && Theme.painted; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
-        Behavior on opacity { enabled: !dab.on; NumberAnimation { duration: 140 } }
+        Behavior on width { enabled: dab.on && Theme.painted; NumberAnimation { duration: Theme.usual; easing.type: Easing.OutCubic } }
+        Behavior on opacity { enabled: !dab.on; NumberAnimation { duration: Theme.brief } }
 
         Paint {
             anchors.right: parent.right

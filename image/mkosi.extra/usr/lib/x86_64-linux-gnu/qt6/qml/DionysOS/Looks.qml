@@ -8,7 +8,8 @@ import "looks.js" as Texts
 Flickable {
     id: looks
 
-    readonly property var t: Texts.forLanguage(Qt.locale().name)
+    property string language: Qt.locale().name
+    readonly property var t: Texts.forLanguage(language)
     property var pictures: []
     property var look: ({ mode: "light", accent: "picture", id: "dawn", menu: "center", paint: "on" })
     readonly property var shown: pictures.find(entry => entry.id === look.id)
@@ -31,6 +32,10 @@ Flickable {
     }
     function choose(key, value) {
         look = Object.assign({}, look, { [key]: value });
+        set(key, value);
+    }
+    // Kept by the desktop itself, for every app.
+    function set(key, value) {
         waiting = Object.assign({}, waiting, { [key]: value });
         next();
     }
@@ -38,7 +43,7 @@ Flickable {
         if (busy || !waiting) {
             return;
         }
-        const names = { mode: "--mode", accent: "--accent", id: "--picture", menu: "--menu", paint: "--paint", size: "--size" };
+        const names = { mode: "--mode", accent: "--accent", id: "--picture", menu: "--menu", paint: "--paint", motion: "--motion", size: "--size" };
         const quoted = value => "'" + String(value).replace(/'/g, "'\\''") + "'";
         busy = true;
         shell.connectSource("dionysos-theme" + Object.keys(waiting).map(key => " " + names[key] + " " + quoted(waiting[key])).join(""));
@@ -91,7 +96,11 @@ Flickable {
         property bool focused
         anchors { fill: parent; margins: -4 }
         color: "transparent"
-        border { width: on || focused ? 2 : 0; color: focused && !on ? Theme.text : Theme.accent }
+        border { width: 2; color: focused && !on ? Theme.text : Theme.accent }
+        opacity: on || focused ? 1 : 0
+        scale: on || focused ? 1 : 1.06
+        Behavior on opacity { Brief {} }
+        Behavior on scale { Brief {} }
     }
     component Pick: Item {
         id: pick
@@ -107,7 +116,7 @@ Flickable {
         Keys.onSpacePressed: picked()
         Keys.onReturnPressed: picked()
         scale: press.pressed ? 0.97 : hover.hovered ? 1.02 : 1
-        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+        Behavior on scale { Brief {} }
         Ring { on: pick.on; focused: pick.activeFocus; radius: pick.radius + 4 }
         HoverHandler { id: hover }
         TapHandler { id: press; onTapped: pick.picked() }
@@ -117,9 +126,12 @@ Flickable {
         id: preview
         readonly property bool dark: looks.look.mode === "dark"
         readonly property bool aside: looks.look.menu === "left"
-        readonly property color ground: dark ? "#2B2824" : "#F7F2E8"
-        readonly property color ink: dark ? "#F6F1E8" : "#1F1B14"
-        readonly property color accent: looks.look.accent === "picture" ? looks.fromPicture : looks.look.accent
+        property color ground: dark ? "#2B2824" : "#F7F2E8"
+        property color ink: dark ? "#F6F1E8" : "#1F1B14"
+        property color accent: looks.look.accent === "picture" ? looks.fromPicture : looks.look.accent
+        Behavior on ground { ColorAnimation { duration: Theme.usual } }
+        Behavior on ink { ColorAnimation { duration: Theme.usual } }
+        Behavior on accent { ColorAnimation { duration: Theme.usual } }
 
         Image {
             anchors.fill: parent
@@ -132,6 +144,7 @@ Flickable {
             color: preview.ground
             Row {
                 x: preview.aside ? 6 : (parent.width - width) / 2
+                Behavior on x { NumberAnimation { duration: Theme.usual; easing.type: Easing.OutCubic } }
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
                 Repeater { model: 5; Rectangle { required property int index; width: 6; height: 6; radius: 2; color: index === 0 ? preview.accent : preview.ink; opacity: index === 0 ? 1 : 0.6 } }
@@ -139,12 +152,13 @@ Flickable {
         }
         Rectangle {
             x: preview.aside ? 6 : (parent.width - width) / 2
+            Behavior on x { NumberAnimation { duration: Theme.usual; easing.type: Easing.OutCubic } }
             y: parent.height - 14 - height - 6
             width: parent.width * 0.44
             height: parent.height * 0.62
             radius: 4
             color: preview.ground
-            Rectangle { visible: looks.look.paint === "on"; width: parent.width; height: 5; topLeftRadius: 4; topRightRadius: 4; color: preview.accent }
+            Rectangle { anchors.right: parent.right; width: looks.look.paint === "on" ? parent.width : 0; Behavior on width { NumberAnimation { duration: Theme.usual } } height: 5; topLeftRadius: 4; topRightRadius: 4; color: preview.accent }
             Grid {
                 x: (parent.width - width) / 2
                 y: 18
@@ -153,6 +167,7 @@ Flickable {
                 Repeater { model: 8; Rectangle { required property int index; width: 9; height: 9; radius: 3; color: index === 1 ? preview.accent : preview.ink; opacity: index === 1 ? 1 : 0.35 } }
             }
         }
+        Rectangle { anchors.fill: parent; color: "transparent"; border { width: 1; color: Theme.edge } }
     }
 
     Column {
@@ -232,6 +247,7 @@ Flickable {
                     spacing: 22
                     CheckBox { text: looks.t.paint; checked: looks.look.paint === "on"; onToggled: looks.choose("paint", checked ? "on" : "off") }
                     CheckBox { text: looks.t.left; checked: looks.look.menu === "left"; onToggled: looks.choose("menu", checked ? "left" : "center") }
+                    CheckBox { text: looks.t.motion; checked: Theme.moves; onToggled: looks.set("motion", checked ? "on" : "off") }
                 }
             }
         }
@@ -250,7 +266,7 @@ Flickable {
                     radius: 8
                     name: Math.round(modelData * 100) + " %"
                     on: looks.size === modelData
-                    onPicked: { looks.size = modelData; looks.waiting = Object.assign({}, looks.waiting, { size: modelData }); looks.next(); }
+                    onPicked: { looks.size = modelData; looks.set("size", modelData); }
                     Rectangle {
                         anchors.fill: parent
                         radius: 8

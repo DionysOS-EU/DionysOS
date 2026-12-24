@@ -16,7 +16,9 @@ T.Button {
 
     contentItem: Item {
         opacity: quiet.hovered || quiet.visualFocus ? 1 : 0.7
-        Behavior on opacity { NumberAnimation { duration: 120 } }
+        scale: quiet.down ? 0.88 : 1
+        Behavior on opacity { Brief {} }
+        Behavior on scale { Brief {} }
         Text {
             id: label
             anchors.centerIn: parent
