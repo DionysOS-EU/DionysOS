@@ -105,5 +105,14 @@ class AnswersTest(unittest.TestCase):
                 self.check(**change)
 
 
+class AccountTest(unittest.TestCase):
+    def test_first_name_already_used_by_the_system(self):
+        etc = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (etc / "passwd").write_text("bin:x:2:2::/bin:/usr/sbin/nologin\n")
+        (etc / "group").write_text("bin:x:2:\naudio:x:29:\n")
+        names = [installer.free_name(user, etc) for user in ("bin", "audio", "zoe")]
+        self.assertEqual(names, ["bin-2", "audio-2", "zoe"])
+
+
 if __name__ == "__main__":
     unittest.main()
