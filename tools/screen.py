@@ -32,10 +32,12 @@ class Screen:
     def update(self, whole=False):
         """Wait for the next change, and apply it to the pixels."""
         self.connection.sendall(struct.pack(">BBHHHH", 3, not whole, 0, 0, self.width, self.height))
-        while (kind := self.stream.read(1)[0]) != 0:
-            if kind == 3:
+        while (kind := self.stream.read(1)) != b"\0":
+            if not kind:
+                raise EOFError("The VM was shut down")
+            if kind == b"\3":
                 self.stream.read(struct.unpack(">3xI", self.stream.read(7))[0])
-            elif kind != 2:
+            elif kind != b"\2":
                 raise ConnectionError(f"Unknown message from the screen: {kind}")
         for _ in range(struct.unpack(">xH", self.stream.read(3))[0]):
             x, y, width, height, encoding = struct.unpack(">HHHHi", self.stream.read(12))
@@ -73,8 +75,11 @@ def film(path, file, during, rate=30):
     done = threading.Event()
 
     def watch():
-        while not done.is_set():
-            screen.update()
+        try:
+            while not done.is_set():
+                screen.update()
+        except (EOFError, OSError):
+            pass  # The film can go on until the PC is off.
 
     encoder = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", "%dx%d" % size,
                                 "-r", str(rate), "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "16", "-pix_fmt", "yuv420p", file],

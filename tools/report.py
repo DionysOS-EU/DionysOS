@@ -58,7 +58,7 @@ P""", r"^(32)$"),
     ("Desktop", "No error of ours in the session", "journalctl --user -b -q --no-pager | grep -E '(DionysOS|org\\.dionysos|/dionysos/).*(Error|is not|Cannot|undefined)' | head -3; echo end", r"\Aend\Z"),
     ("Lightness", "Memory in use on the desktop, under 1,400 MB", "free -m | awk '/^Mem/ {print $3 \" MB\"}'", r"^([1-9]\d{2} MB|1[0-3]\d{2} MB)$"),
     ("Lightness", "The system takes less than 3 GB", "df -BMB --output=used / | tail -1", r"^\s*([12]?\d{3}MB)$"),
-    ("Lightness", "At rest, the processor is under 3 %", "top -bn2 -d 10 | grep '^%Cpu' | tail -1 | sed 's/,/./g' | grep -oE '[0-9.]+ id'", r"^(9[7-9]\.\d|100\.0) id"),
+    ("Lightness", "At rest, the processor is under 3 %", "top -bn2 -d 10 | grep '^%Cpu' | tail -1 | sed 's/,/./g' | grep -oE '[0-9.]+ id'", r"^\.?(9[7-9]\.\d|100\.0) id"),
 ]
 
 
